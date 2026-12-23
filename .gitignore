@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# build output and caches
+.turbo/
+dist/
+.next/
+.expo/
+expo-env.d.ts
+*.tsbuildinfo
+*.log
+
+# env files
+.env
+.env.*
+!.env.example
+
+# OS and IDE
+.DS_Store
+.idea/
+
+# Supabase CLI
+supabase/.temp/
