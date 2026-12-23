@@ -1,8 +1,4 @@
-import { addFavorite, getFavorites, removeFavorite } from "@/src/features/favorites/api/favorites";
-
-type FavoriteRow = {
-  product_id: number;
-};
+import { addFavorite, getFavorites, removeFavorite, type FavoriteRow } from "@/src/features/favorites/api/favorites";
 
 export async function getFavoriteIds(userId: string) {
   const data = await getFavorites();

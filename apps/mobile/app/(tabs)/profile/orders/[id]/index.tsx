@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 export default function OrderDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const segments = useSegments();
+  const segments = useSegments() as string[];
   const { colors: theme } = useAppTheme();
   const insets = useSafeAreaInsets();
 

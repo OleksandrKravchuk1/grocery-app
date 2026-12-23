@@ -5,5 +5,5 @@ export async function fetchUserOrders(userId?: string) {
     throw new Error("User not found");
   };
 
-  return getOrdersByUserId(userId);
+  return getOrdersByUserId();
 }

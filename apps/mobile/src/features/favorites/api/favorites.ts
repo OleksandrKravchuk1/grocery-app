@@ -1,7 +1,11 @@
 import { api } from "@/api/client";
 
+export type FavoriteRow = {
+  product_id: number;
+};
+
 export async function getFavorites() {
-  const { data } = await api.get('/favourites');
+  const { data } = await api.get<FavoriteRow[]>('/favourites');
   return data;
 }
 

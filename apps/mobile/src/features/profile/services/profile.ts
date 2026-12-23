@@ -3,7 +3,7 @@ import type { ProfileFormValues } from "@/src/types/profile";
 
 export async function fetchProfile(userId: string) {
   try {
-    return await getProfiles(userId);
+    return await getProfiles();
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
     const isMissingRow =

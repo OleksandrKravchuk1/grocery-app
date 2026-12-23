@@ -10,7 +10,7 @@ import { useDeliveryStatus } from "../hooks/useDeliveryStatus.query";
 export function OrderCard({ item }: { item: Order }) {
   const { colors: theme } = useAppTheme();
   const router = useRouter();
-  const segments = useSegments();
+  const segments = useSegments() as string[];
 
   const orderId = Number(item.id);
 
