@@ -1,50 +1,78 @@
-# Welcome to your Expo app 👋
+# Grabber
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Grabber is a grocery delivery product: a mobile app, a website with an admin panel, and the API they share. Customers browse products, save favourites, place orders and follow the delivery.
 
-## Get started
+## Structure
 
-1. Install dependencies
+| Path | Package | What it is | Stack |
+| --- | --- | --- | --- |
+| `apps/mobile` | `@grabber/mobile` | iOS and Android app | Expo SDK 54, Expo Router, React Native 0.81, React 19.1 |
+| `apps/api` | `@grabber/api` | REST API | NestJS 11, Prisma 6, PostgreSQL |
+| `apps/web` | `@grabber/web` | Website and Payload CMS admin | Next.js 16, Payload CMS 3, Prisma 7, React 19.2 |
 
-   ```bash
-   npm install
-   ```
+Supabase provides authentication, the PostgreSQL database and file storage. The repository uses pnpm workspaces and Turborepo.
 
-2. Start the app
+The React and Prisma versions differ between apps on purpose. Do not align them: Expo SDK 54 requires React 19.1.0.
 
-   ```bash
-   npx expo start
-   ```
+## Getting started
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+You need Node.js 22 or newer (CI uses 24) and pnpm 12.
 
 ```bash
-npm run reset-project
+pnpm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Create the env files listed below, then start everything or a single app:
 
-## Learn more
+```bash
+pnpm dev          # all apps
+pnpm dev:mobile   # Expo dev server
+pnpm dev:api      # http://localhost:3000
+pnpm dev:web      # http://localhost:3001
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+For a local PostgreSQL and MinIO (S3) for the website, run `docker compose up -d` in `apps/web`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Environment variables
 
-## Join the community
+Env files are never committed. Each app reads its own.
 
-Join our community of developers creating universal apps.
+**`apps/mobile/.env`**: everything prefixed with `EXPO_PUBLIC_` is bundled into the app and is public.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `EXPO_PUBLIC_SUPABASE_URL`
+- `EXPO_PUBLIC_SUPABASE_ANON_KEY`
+- `EXPO_PUBLIC_API_URL`
+- `EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY`
+- `ROLE_KEY` (secret, only for `src/scripts/seed.ts`)
+
+The `payment-sheet` Supabase function reads `STRIPE_SECRET_KEY` (secret) from the function's own secrets.
+
+**`apps/api/.env`**
+
+- `DATABASE_URL` (secret)
+- `DIRECT_URL` (secret)
+- `SUPABASE_URL`
+- `PORT` (optional, defaults to 3000)
+
+**`apps/web/.env.local`**: see `apps/web/.env.example`.
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `NEXT_PUBLIC_API_URL` (optional, defaults to `http://localhost:3000`)
+- `DATABASE_URL` (secret)
+- `PAYLOAD_SECRET` (secret)
+- `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` (secret)
+- `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`
+
+Prisma migrations in `apps/web` read `DIRECT_URL` (secret) from `apps/web/.env`, not `.env.local`.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `pnpm build` | Builds the API and the website |
+| `pnpm typecheck` | Generates the Prisma clients and checks types in every app |
+| `pnpm lint` | Lints every app |
+| `pnpm db:generate` | Generates the Prisma clients |
+
+To run a script in one app: `pnpm --filter @grabber/web db:studio`.
