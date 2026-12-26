@@ -1,12 +1,17 @@
 import MaskedView from '@react-native-masked-view/masked-view';
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, type ViewProps } from 'react-native';
 import Animated from 'react-native-reanimated';
+
+// The library types rely on NativeMethods, which React Native 0.87 removed.
+const TypedMaskedView = MaskedView as unknown as React.ComponentType<
+  ViewProps & { maskElement: React.ReactElement }
+>;
 
 export const SplashScreenView = () => {
   return (
     <View style={styles.container}>
-      <MaskedView
+      <TypedMaskedView
         style={{ flex: 1, flexDirection: 'row', height: '100%' }}
         maskElement={
           <View style={styles.maskedContainer}>
@@ -28,7 +33,7 @@ export const SplashScreenView = () => {
           },]}
         >
         </Animated.View>
-      </MaskedView>
+      </TypedMaskedView>
     </View>
   );
 };

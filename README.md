@@ -6,13 +6,13 @@ Grabber is a grocery delivery product: a mobile app, a website with an admin pan
 
 | Path | Package | What it is | Stack |
 | --- | --- | --- | --- |
-| `apps/mobile` | `@grabber/mobile` | iOS and Android app | Expo SDK 54, Expo Router, React Native 0.81, React 19.1 |
+| `apps/mobile` | `@grabber/mobile` | iOS and Android app | Expo SDK 58, Expo Router, React Native 0.88, React 19.3 |
 | `apps/api` | `@grabber/api` | REST API | NestJS 11, Prisma 6, PostgreSQL |
 | `apps/web` | `@grabber/web` | Website and Payload CMS admin | Next.js 16, Payload CMS 3, Prisma 7, React 19.2 |
 
 Supabase provides authentication, the PostgreSQL database and file storage. The repository uses pnpm workspaces and Turborepo.
 
-The React and Prisma versions differ between apps on purpose. Do not align them: Expo SDK 54 requires React 19.1.0.
+The React and Prisma versions differ between apps on purpose. Do not align them: Expo SDK 58 requires React 19.3.0.
 
 ## Getting started
 

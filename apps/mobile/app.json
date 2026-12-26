@@ -7,7 +7,6 @@
     "icon": "./src/assets/images/ios-app-icon.png",
     "scheme": "grabber",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true
     },
@@ -18,7 +17,6 @@
         "backgroundImage": "./src/assets/images/android-icon-background.png",
         "monochromeImage": "./src/assets/images/android-icon-monochrome.png"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -40,7 +38,10 @@
           "merchantIdentifier": "merchant.com.grabber",
           "enableGooglePay": true
         }
-      ]
+      ],
+      "expo-font",
+      "expo-splash-screen",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -24,7 +24,7 @@ export default function TabLayout() {
           tabBarAccessibilityLabel: "Home tab",
           animation: 'fade',
           tabBarIcon: ({ size, focused, color }) => (
-            <Ionicons name={focused ? 'home' : 'home-outline'} color={color}
+            <Ionicons name={focused ? 'home' : 'home-outline'} color={color as string}
               size={size} />
           ),
         }}
@@ -36,7 +36,7 @@ export default function TabLayout() {
           tabBarAccessibilityLabel: "Favourite tab",
           tabBarIcon: ({ size, focused, color }) => (
             <Ionicons name={focused ? 'heart' : 'heart-outline'}
-              color={color} size={size} />
+              color={color as string} size={size} />
           ),
         }}
       />
@@ -47,7 +47,7 @@ export default function TabLayout() {
           tabBarAccessibilityLabel: "Search tab",
           tabBarIcon: ({ size, focused, color }) => (
             <Ionicons name={focused ? 'search' : 'search-outline'}
-              color={color} size={size} />
+              color={color as string} size={size} />
           ),
         }}
       />
@@ -58,7 +58,7 @@ export default function TabLayout() {
           tabBarAccessibilityLabel: "Profile tab",
           tabBarIcon: ({ size, focused, color }) => (
             <Ionicons name={focused ? 'person' : 'person-outline'}
-              color={color} size={size} />
+              color={color as string} size={size} />
           ),
         }}
       />

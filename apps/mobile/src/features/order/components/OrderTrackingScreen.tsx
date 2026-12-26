@@ -4,9 +4,14 @@ import { useOrderTracking } from "@/src/features/order/hooks/useOrderTracking";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import MapView, { Marker, Polyline } from "react-native-maps";
+import MapView, { Marker, Polyline, type MapMarkerProps } from "react-native-maps";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getStatusLabel } from "../utilities/orders";
+
+// Animated.createAnimatedComponent loses the marker props under React Native's strict types.
+const AnimatedMarker = Marker.Animated as unknown as React.ComponentType<
+  Omit<MapMarkerProps, "coordinate"> & { coordinate: unknown }
+>;
 
 export function OrderTrackingScreen() {
   const insets = useSafeAreaInsets();
@@ -35,8 +40,8 @@ export function OrderTrackingScreen() {
         <Marker coordinate={RESTAURANT_COORD} title="Restaurant" pinColor="red" />
         <Marker coordinate={USER_COORD} title="You" pinColor="blue" />
 
-        <Marker.Animated
-          coordinate={courierCoord as any}
+        <AnimatedMarker
+          coordinate={courierCoord}
           title={isDelivered ? 'Delivered here ??' : 'Courier'}
           pinColor="green"
           zIndex={2}
@@ -111,7 +116,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   map: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   bottomPanel: {
     position: 'absolute',
