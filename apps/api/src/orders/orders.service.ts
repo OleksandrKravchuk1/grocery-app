@@ -1,7 +1,8 @@
-﻿import { Injectable } from '@nestjs/common';
+﻿import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { DeliveriesService } from 'src/deliveries/deliveries.service';
+import { calculateOrderTotal } from './order-pricing';
 
 @Injectable()
 export class OrdersService {
@@ -31,18 +32,29 @@ export class OrdersService {
     const restaurantCoord = { lat: 50.4501, lng: 30.5234 };
     const userCoord = { lat: 50.4550, lng: 30.5300 };
 
+    const products = await this.prisma.products.findMany({
+      where: { id: { in: data.items.map((item) => item.productId) } },
+      select: { id: true, price: true },
+    });
+    const priceById = new Map(products.map(({ id, price }) => [id, price]));
+
+    const items = data.items.map(({ productId, quantity }) => {
+      const price = priceById.get(productId);
+      if (!price) {
+        throw new BadRequestException(`Product ${productId} is not available`);
+      }
+      return { product_id: productId, quantity, price };
+    });
+    const totalPrice = calculateOrderTotal(items, data.deliveryType);
+
     const order = await this.prisma.$transaction(async (tx) => {
       const newOrder = await tx.orders.create({
         data: {
           user_id: userId,
-          total_price: data.totalPrice,
+          total_price: totalPrice,
           status: 'pending',
           order_items: {
-            create: data.items.map((item: any) => ({
-              product_id: item.productId,
-              quantity: item.quantity,
-              price: item.price,
-            })),
+            create: items,
           },
         },
       });
