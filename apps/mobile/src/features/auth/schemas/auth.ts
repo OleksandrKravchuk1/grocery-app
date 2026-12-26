@@ -1,3 +1,4 @@
+import { normalizePhone } from "@/src/features/profile/utilities/phone";
 import * as z from "zod";
 
 export const signInFormSchema = z.object({
@@ -14,21 +15,23 @@ export const signInFormSchema = z.object({
   phone: z
     .string()
     .refine((val) => {
-      if (!val || val.trim() === "") return true;
-      return val.trim().length >= 10 && val.trim().length <= 15;
-    }, "Phone must be 10–15 characters"),
+      const phone = normalizePhone(val);
+      return phone === "" || /^\+?\d{10,14}$/.test(phone);
+    }, "Enter a valid phone number (10–14 digits)"),
   gender: z
     .enum(["Male", "Female", "Other"], "Choose a valid gender option"),
   birthday: z
     .string()
     .refine((date) => {
       if (!date || date.trim() === "") return true;
-      return /^\d{4}-\d{2}-\d{2}$/.test(date);
+      return /^\d{4}-\d{2}-\d{2}$/.test(date.trim());
     }, "Use format YYYY-MM-DD (e.g. 2000-01-31)")
     .refine((date) => {
       if (!date || date.trim() === "") return true;
-      const parsed = new Date(date);
+      const parsed = new Date(date.trim());
       if (isNaN(parsed.getTime())) return false;
+      // JavaScript turns 2000-02-31 into March 2.
+      if (parsed.toISOString().slice(0, 10) !== date.trim()) return false;
       const now = new Date();
       const age = now.getFullYear() - parsed.getFullYear();
       return age >= 13 && age <= 120;

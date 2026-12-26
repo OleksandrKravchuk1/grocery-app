@@ -1,14 +1,17 @@
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { fetchProfile, saveProfile } from "@/src/features/profile/services/profile";
-import type { ProfileFormValues } from "@/src/types/profile";
+import type { GenderOption, ProfileFormValues } from "@/src/types/profile";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
 import { Alert } from "react-native";
 
 export type { GenderOption, ProfileFormValues } from "@/src/types/profile";
 
-export function toGender(value?: string | null) {
-  if (value === "Male" || value === "Female" || value === "Other") return value;
-  return "Other" as const;
+export function toGender(value?: string | null): GenderOption {
+  const normalized = value?.toLowerCase();
+  if (normalized === "male") return "Male";
+  if (normalized === "female") return "Female";
+  return "Other";
 }
 
 export function toFormValues(profile?: {
@@ -31,6 +34,9 @@ export function toFormValues(profile?: {
   };
 }
 
+// One object, so that the form is not reset on every render without data.
+const EMPTY_PROFILE = toFormValues();
+
 export const profileKeys = {
   all: ["profile"] as const,
   byUser: (userId: string) => [...profileKeys.all, userId] as const,
@@ -42,28 +48,31 @@ export function useProfile() {
 
   const query = useQuery({
     queryKey: profileKeys.byUser(user?.id ?? ""),
-    queryFn: () => fetchProfile(user!.id),
+    queryFn: () => fetchProfile(),
     enabled: !!user?.id,
     select: toFormValues,
     retry: false,
   });
 
   const mutation = useMutation({
-    mutationFn: (values: ProfileFormValues) => saveProfile(user!.id, values),
+    mutationFn: (values: ProfileFormValues) => saveProfile(values),
     onSuccess: () => {
       Alert.alert("Done", "Profile saved successfully");
       void queryClient.invalidateQueries({ queryKey: profileKeys.byUser(user?.id ?? "") });
     },
     onError: (error) => {
-      const message = error instanceof Error ? error.message : "An error occurred while saving your profile";
+      const apiMessage = isAxiosError(error) ? error.response?.data?.message : undefined;
+      const message = apiMessage || error.message || "An error occurred while saving your profile";
       Alert.alert("Error", message);
     },
   });
 
   return {
-    profileDefaults: query.data ?? toFormValues(),
+    profileDefaults: query.data ?? EMPTY_PROFILE,
     isLoading: query.isLoading,
-    isError: query.isError,
+    // A failed refetch keeps the loaded profile on the screen.
+    isError: query.isLoadingError,
+    refetch: query.refetch,
     isSaving: mutation.isPending,
     saveProfile: mutation.mutateAsync,
   };

@@ -4,6 +4,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SubmitButton } from "@/src/components/ui/button/SubmitButton";
 import { InputRow } from "@/src/components/ui/row/InputRow";
+import { ErrorView } from "@/src/components/ui/view/ErrorView";
+import { LoadingView } from "@/src/components/ui/view/LoadingView";
 
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
@@ -14,15 +16,19 @@ const genderOptions: GenderOption[] = ["Male", "Female", "Other"];
 
 function FieldError({ errors }: { errors: any[] }) {
   if (!errors || errors.length === 0) return null;
-  const message = typeof errors[0] === "string" ? errors[0] : String(errors[0]);
+  const message = typeof errors[0] === "string" ? errors[0] : errors[0]?.message;
   return <Text style={styles.errorText}>{message}</Text>;
 }
 
 export function EditProfileScreen() {
   const { user } = useAuth();
-  const { form, isSaving } = useProfileForm();
+  const { form, isLoading, isError, refetch, isSaving } = useProfileForm();
   const { colors: theme } = useAppTheme();
   const insets = useSafeAreaInsets();
+
+  // Saving an empty form over a profile that failed to load would erase it.
+  if (isLoading) return <LoadingView accessibilityLabel="Loading profile" />;
+  if (isError) return <ErrorView message="Failed to load your profile." onRetry={refetch} />;
 
   return (
     <ScrollView
@@ -177,21 +183,6 @@ export function EditProfileScreen() {
           <Text style={[styles.emailText, { color: theme.muted }]}>{user?.email ?? "E-mail"}</Text>
         </View>
 
-        {/* Form-level errors */}
-        <form.Subscribe selector={(state: any) => state.errors}>
-          {(errors: any[]) =>
-            errors && errors.length > 0 ? (
-              <View style={styles.formErrorWrap}>
-                {errors.map((err: any, i: number) => (
-                  <Text key={i} style={[styles.formErrorText, { color: theme.danger }]}>
-                    {String(err)}
-                  </Text>
-                ))}
-              </View>
-            ) : null
-          }
-        </form.Subscribe>
-
         <SubmitButton onPress={() => form.handleSubmit()} isSaving={isSaving} />
       </View>
     </ScrollView>
@@ -247,16 +238,6 @@ const styles = StyleSheet.create({
     color: "#F04B3E",
     marginTop: 4,
     marginLeft: 4,
-  },
-  formErrorWrap: {
-    marginTop: 12,
-    padding: 12,
-    borderRadius: 10,
-    backgroundColor: "#F04B3E12",
-  },
-  formErrorText: {
-    fontSize: 13,
-    fontWeight: "500",
   },
   inputRow: {
     minHeight: 48,
