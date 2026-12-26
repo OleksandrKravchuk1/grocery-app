@@ -1,27 +1,42 @@
-import { IsNumber, IsPositive, IsArray, ValidateNested, IsInt } from 'class-validator';
+import {
+  ArrayNotEmpty,
+  IsArray,
+  IsIn,
+  IsInt,
+  IsNumber,
+  IsOptional,
+  IsPositive,
+  ValidateNested,
+} from 'class-validator';
 import { Type } from 'class-transformer';
+import { DELIVERY_TYPES, type DeliveryType } from '../order-pricing';
 
 class OrderItemDto {
   @IsInt()
   @IsPositive()
-  productId: number;
+  productId!: number;
 
   @IsInt()
   @IsPositive()
-  quantity: number;
+  quantity!: number;
 
+  @IsOptional()
   @IsNumber()
-  @IsPositive()
-  price: number;
+  price?: number;
 }
 
 export class CreateOrderDto {
+  @IsOptional()
   @IsNumber()
-  @IsPositive({ message: "Total price cannot be negative!" })
-  totalPrice: number;
+  totalPrice?: number;
+
+  @IsOptional()
+  @IsIn(DELIVERY_TYPES)
+  deliveryType?: DeliveryType;
 
   @IsArray()
+  @ArrayNotEmpty()
   @ValidateNested({ each: true })
   @Type(() => OrderItemDto)
-  items: OrderItemDto[];
+  items!: OrderItemDto[];
 }

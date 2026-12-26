@@ -6,11 +6,13 @@ type OrderProps = {
   userId: string;
   items: CartItem[];
   price: number;
+  deliveryType?: 'priority' | 'standard';
 };
 
-export async function createOrder({ items, price }: OrderProps) {
+export async function createOrder({ items, price, deliveryType }: OrderProps) {
   const payload = {
     totalPrice: price,
+    deliveryType,
     items: items.map((item) => ({
       productId: item.product.id,
       quantity: item.quantity,

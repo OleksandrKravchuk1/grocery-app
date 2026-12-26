@@ -147,6 +147,7 @@ export default function CheckoutScreen() {
           userId: user.id,
           items: items,
           price: total,
+          deliveryType,
         });
 
         clearCart();
