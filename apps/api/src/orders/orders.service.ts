@@ -4,6 +4,12 @@ import { CreateOrderDto } from './dto/create-order.dto';
 import { DeliveriesService } from 'src/deliveries/deliveries.service';
 import { calculateOrderTotal } from './order-pricing';
 
+/** The order is saved but not paid: hidden from the customer and not delivered. */
+export const AWAITING_PAYMENT = 'awaiting_payment';
+
+const RESTAURANT_COORD = { lat: 50.4501, lng: 30.5234 };
+const USER_COORD = { lat: 50.455, lng: 30.53 };
+
 @Injectable()
 export class OrdersService {
   constructor(
@@ -13,7 +19,11 @@ export class OrdersService {
 
   async getUserOrders(userId: string) {
     return this.prisma.orders.findMany({
-      where: { user_id: userId },
+      where: {
+        user_id: userId,
+        // Old orders may have no status, and SQL would drop them from "not".
+        OR: [{ status: null }, { status: { not: AWAITING_PAYMENT } }],
+      },
       include: {
         order_items: {
           include: {
@@ -29,9 +39,6 @@ export class OrdersService {
   }
 
   async createOrder(userId: string, data: CreateOrderDto) {
-    const restaurantCoord = { lat: 50.4501, lng: 30.5234 };
-    const userCoord = { lat: 50.4550, lng: 30.5300 };
-
     const products = await this.prisma.products.findMany({
       where: { id: { in: data.items.map((item) => item.productId) } },
       select: { id: true, price: true },
@@ -47,36 +54,54 @@ export class OrdersService {
     });
     const totalPrice = calculateOrderTotal(items, data.deliveryType);
 
-    const order = await this.prisma.$transaction(async (tx) => {
-      const newOrder = await tx.orders.create({
-        data: {
-          user_id: userId,
-          total_price: totalPrice,
-          status: 'pending',
-          order_items: {
-            create: items,
-          },
+    return this.prisma.orders.create({
+      data: {
+        user_id: userId,
+        total_price: totalPrice,
+        status: AWAITING_PAYMENT,
+        order_items: {
+          create: items,
         },
+      },
+    });
+  }
+
+  async findUserOrder(orderId: number, userId: string) {
+    return this.prisma.orders.findFirst({
+      where: { id: orderId, user_id: userId },
+    });
+  }
+
+  /** Call only after Stripe has confirmed the payment. Safe to call twice. */
+  async markPaid(orderId: number) {
+    const started = await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.orders.updateMany({
+        where: { id: orderId, status: AWAITING_PAYMENT },
+        data: { status: 'pending' },
       });
+      if (count === 0) return false;
 
       await tx.deliveries.create({
         data: {
-          order_id: newOrder.id,
+          order_id: orderId,
           status: 'pending',
-          restaurant_lat: restaurantCoord.lat,
-          restaurant_lng: restaurantCoord.lng,
-          user_lat: userCoord.lat,
-          user_lng: userCoord.lng,
-          current_lat: restaurantCoord.lat,
-          current_lng: restaurantCoord.lng,
+          restaurant_lat: RESTAURANT_COORD.lat,
+          restaurant_lng: RESTAURANT_COORD.lng,
+          user_lat: USER_COORD.lat,
+          user_lng: USER_COORD.lng,
+          current_lat: RESTAURANT_COORD.lat,
+          current_lng: RESTAURANT_COORD.lng,
         },
       });
-
-      return newOrder;
+      return true;
     });
 
-    this.deliveriesService.startSimulation(order.id, restaurantCoord, userCoord);
-
-    return order;
+    if (started) {
+      void this.deliveriesService.startSimulation(
+        orderId,
+        RESTAURANT_COORD,
+        USER_COORD,
+      );
+    }
   }
 }

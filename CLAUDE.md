@@ -43,7 +43,6 @@ Mobile and web sign in directly against Supabase Auth, then call the Nest API wi
 Exceptions that skip the API:
 
 - Mobile sign-up upserts `profiles` through the Supabase client.
-- Mobile payments call the Supabase Edge Function `apps/mobile/supabase/functions/payment-sheet` (Deno, excluded from the mobile tsconfig), which creates the Stripe PaymentIntent.
 - Payload admin reads and writes the database directly and uploads media to S3-compatible storage.
 
 Carts exist only on the client: AsyncStorage through `CartContext` on mobile, localStorage mirrored in the React Query cache through `useCart` on web.
@@ -65,9 +64,13 @@ The API, Payload and the web Prisma schema all describe the same PostgreSQL tabl
 - `GET /products` returns 20 items by default and at most 100 (`take`). Filtering its result on the client only covers that page; use the `search` and `categoryId` params.
 - Errors go through `AllExceptionsFilter`, which returns `{ success: false, statusCode, message, path, timestamp }`.
 
+### Payments
+
+`POST /orders` prices the order from the database and saves it as `awaiting_payment`, which `GET /orders` hides. `src/payments` then creates a Stripe payment for the stored total: a PaymentSheet on mobile, a Checkout page on web. The order starts only in `OrdersService.markPaid`, after `PaymentsService` has checked with Stripe that this order was paid in full (from the client's `confirm` call or the webhook). Never call `markPaid` or trust an amount based on client input alone.
+
 ### Orders and delivery tracking
 
-Delivery is simulated. `OrdersService.createOrder` writes the order and its delivery in one transaction, then `DeliveriesService.startSimulation` moves them through `pending → processing → shipped → delivered` with in-memory timers, so an API restart leaves active orders stuck. `orders.status` and `deliveries.status` must be updated together. Both clients poll `GET /deliveries/:orderId/status` every 3 seconds until delivery. Restaurant and user coordinates are hardcoded in the API.
+Delivery is simulated. `OrdersService.markPaid` starts the order and creates its delivery in one transaction, then `DeliveriesService.startSimulation` moves them through `pending → processing → shipped → delivered` with in-memory timers, so an API restart leaves active orders stuck. `orders.status` and `deliveries.status` must be updated together. Both clients poll `GET /deliveries/:orderId/status` every 3 seconds until delivery. Restaurant and user coordinates are hardcoded in the API.
 
 ### Client structure
 

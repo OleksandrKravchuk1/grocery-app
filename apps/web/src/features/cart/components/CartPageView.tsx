@@ -70,7 +70,6 @@ export function CartPageView() {
                 items={items}
                 totalPrice={totalPrice}
                 totalItems={totalItems}
-                clearCart={clearCart}
               />
             </div>
           </div>

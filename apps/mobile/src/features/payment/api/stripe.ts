@@ -1,13 +1,15 @@
-import { supabase } from "@/src/lib/supabase";
+import { api } from "@/src/api/client";
 
-export async function fetchPaymentSheetParams(amount: number) {
-  const { data, error } = await supabase.functions.invoke("payment-sheet", {
-    body: { amount },
-  });
+type PaymentSheetParams = {
+  clientSecret: string;
+  paymentIntentId: string;
+};
 
-  if (error) {
-    throw new Error(error.message);
-  }
-
+export async function createPaymentSheet(orderId: number): Promise<PaymentSheetParams> {
+  const { data } = await api.post<PaymentSheetParams>(`/payments/orders/${orderId}/sheet`);
   return data;
+}
+
+export async function confirmOrderPayment(orderId: number, paymentIntentId: string): Promise<void> {
+  await api.post(`/payments/orders/${orderId}/confirm`, { paymentIntentId });
 }

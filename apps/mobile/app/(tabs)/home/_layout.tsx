@@ -57,14 +57,6 @@ export default function HomeLayout() {
           headerLargeTitleEnabled: false,
         }}
       />
-      <Stack.Screen
-        name='payment'
-        options={{
-          headerShown: false,
-          headerTitle: 'Payment',
-          headerLargeTitleEnabled: false,
-        }}
-      />
     </Stack>
   );
 }
