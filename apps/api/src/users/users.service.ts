@@ -24,6 +24,7 @@ export class UsersService {
       last_name: data.lastName,
       phone: data.phone,
       gender: data.gender,
+      birthday: data.birthday ? new Date(data.birthday) : data.birthday,
     };
 
     return this.prisma.profiles.upsert({

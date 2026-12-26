@@ -1,4 +1,4 @@
-import { IsEnum, IsOptional, IsPhoneNumber, IsString, Length } from 'class-validator';
+import { IsEnum, IsISO8601, IsOptional, IsString, Length } from 'class-validator';
 
 export enum Gender {
   MALE = 'male',
@@ -18,9 +18,14 @@ export class UpsertProfileDto {
   @IsOptional()
   @IsString()
   @Length(10, 15, { message: 'Phone number must be at least 10 and at most 15 characters long' })
-  phone: string;
+  phone?: string | null;
 
   @IsOptional()
   @IsEnum(Gender)
   gender?: Gender;
+
+  /** YYYY-MM-DD. Null clears the value, a missing field keeps it. */
+  @IsOptional()
+  @IsISO8601({ strict: true }, { message: 'Birthday must be a valid date' })
+  birthday?: string | null;
 }

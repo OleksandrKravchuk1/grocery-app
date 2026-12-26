@@ -5,7 +5,7 @@ import { useForm } from "@tanstack/react-form";
 import { useEffect } from "react";
 
 export function useProfileForm() {
-  const { profileDefaults, isLoading, isSaving, saveProfile } = useProfile();
+  const { profileDefaults, isLoading, isError, refetch, isSaving, saveProfile } = useProfile();
 
   const form = useForm({
     defaultValues: {
@@ -32,6 +32,8 @@ export function useProfileForm() {
   return {
     form,
     isLoading,
+    isError,
+    refetch,
     isSaving,
   };
 }
