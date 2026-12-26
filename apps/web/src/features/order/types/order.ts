@@ -40,6 +40,12 @@ export type CreateOrderItemPayload = {
   price: number;
 };
 
+export type PaymentRedirect = { url: string } | { error: string };
+
+export type PaymentConfirmation =
+  | { paid: true }
+  | { paid: false; error: string };
+
 export type CreateOrderPayload = {
   totalPrice: number;
   items: CreateOrderItemPayload[];

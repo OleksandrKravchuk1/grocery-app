@@ -8,11 +8,11 @@ import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { useCart } from "@/src/features/cart/context/CartContext";
 import { getCartItemCount, getCartSubtotal } from "@/src/features/cart/utilities/cart";
 import { createOrder } from "@/src/features/order/api/orders";
-import { fetchPaymentSheetParams } from "@/src/features/payment/api/stripe";
+import { createPaymentSheet } from "@/src/features/payment/api/stripe";
+import { confirmPayment } from "@/src/features/payment/services/confirmPayment";
 import { getProfiles } from "@/src/features/profile/api/profiles";
 import { Profile } from "@/types/profile";
-import { FontAwesome6, MaterialCommunityIcons } from "@expo/vector-icons";
-import { useStripe } from "@stripe/stripe-react-native";
+import { PaymentSheetError, useStripe } from "@stripe/stripe-react-native";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
@@ -35,6 +35,20 @@ const DELIVERY_FEES = {
   priority: 5.99,
   standard: 2.99,
 };
+
+function confirmNewTotal(total: number) {
+  return new Promise<boolean>((resolve) => {
+    Alert.alert(
+      "Price updated",
+      `Some prices have changed. The new total is $${total.toFixed(2)}. Continue?`,
+      [
+        { text: "Cancel", style: "cancel", onPress: () => resolve(false) },
+        { text: "Continue", onPress: () => resolve(true) },
+      ],
+      { onDismiss: () => resolve(false) },
+    );
+  });
+}
 
 export default function CheckoutScreen() {
   const router = useRouter();
@@ -87,18 +101,27 @@ export default function CheckoutScreen() {
     try {
       setPaymentLoading(true);
 
-      // 1. Fetch Payment Intent from Edge Function
-      const amount = Math.round(total * 100); // Stripe expects cents
-      const data = await fetchPaymentSheetParams(amount);
-      const { paymentIntent, ephemeralKey, customer } = data;
+      // 1. Save the unpaid order. The API calculates the amount to pay.
+      const order = await createOrder({
+        userId: user.id,
+        items: items,
+        price: total,
+        deliveryType,
+      });
+
+      const orderTotal = Number(order.total_price);
+      if (Math.round(orderTotal * 100) !== Math.round(total * 100)) {
+        const accepted = await confirmNewTotal(orderTotal);
+        if (!accepted) return;
+      }
+
+      const { clientSecret, paymentIntentId } = await createPaymentSheet(order.id);
 
       // 2. Initialize Payment Sheet
       const { error: initError } = await initPaymentSheet({
         merchantDisplayName: 'Grocery App',
-        customerId: customer,
-        customerEphemeralKeySecret: ephemeralKey,
-        paymentIntentClientSecret: paymentIntent,
-        allowsDelayedPaymentMethods: true,
+        paymentIntentClientSecret: clientSecret,
+        allowsDelayedPaymentMethods: false,
         defaultBillingDetails: {
           name: fullName,
         },
@@ -140,24 +163,29 @@ export default function CheckoutScreen() {
       const { error: presentError } = await presentPaymentSheet();
 
       if (presentError) {
-        Alert.alert("Payment Failed", presentError.message);
+        if (presentError.code !== PaymentSheetError.Canceled) {
+          Alert.alert("Payment Failed", presentError.message);
+        }
       } else {
-        // Payment successful! Create order.
-        await createOrder({
-          userId: user.id,
-          items: items,
-          price: total,
-          deliveryType,
-        });
+        const confirmed = await confirmPayment(order.id, paymentIntentId);
 
+        // The money is taken either way, so never offer to pay again.
         clearCart();
+
+        if (!confirmed) {
+          Alert.alert(
+            "Payment received",
+            `We could not confirm order #${order.id} yet. Please do not pay again. If it does not appear in your orders, contact support.`,
+          );
+          return;
+        }
 
         Alert.alert("Success", "Your order has been placed successfully!", [
           { text: "OK", onPress: () => router.replace("/profile/orders" as any) }
         ]);
       }
     } catch (error: any) {
-      Alert.alert("Error", error.message || "An unexpected error occurred.");
+      Alert.alert("Error", error.response?.data?.message || error.message || "An unexpected error occurred.");
     } finally {
       setPaymentLoading(false);
     }
@@ -274,25 +302,6 @@ export default function CheckoutScreen() {
         />
       </View>
 
-      {/* PAYMENT METHOD */}
-      <SectionTitle title="Payment method" color={theme.text} />
-      <View style={[styles.card, { backgroundColor: theme.card, borderColor: theme.border }]}>
-        <Pressable
-          style={styles.paymentRow}
-          onPress={() => router.push('/home/payment')}
-          accessibilityRole="button"
-          accessibilityLabel="Payment method"
-          accessibilityHint="Opens payment method selection"
-        >
-          <View style={styles.paymentIcon}>
-            <FontAwesome6 name="apple-pay" size={24} color={theme.text} accessible={false} />
-          </View>
-          <Text style={[styles.paymentLabel, { color: theme.text }]}>Apple pay</Text>
-          <MaterialCommunityIcons name="chevron-right" size={24} color={theme.text} accessible={false} />
-        </Pressable>
-      </View>
-
-
       <Pressable
         style={[styles.placeOrderButton, { backgroundColor: theme.accent }, paymentLoading && { opacity: 0.7 }]}
         onPress={handlePayment}
@@ -368,26 +377,5 @@ const styles = StyleSheet.create({
   invoiceLabel: {
     fontSize: 16,
     fontWeight: '500',
-  },
-  paymentRow: {
-    minHeight: 56,
-    paddingHorizontal: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  paymentIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#E8E8E8',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  paymentLabel: {
-    fontSize: 16,
-    fontWeight: '500',
-    flex: 1,
   },
 });

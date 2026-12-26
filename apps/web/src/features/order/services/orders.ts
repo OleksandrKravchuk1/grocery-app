@@ -1,7 +1,14 @@
 "use server";
 
+import axios from "axios";
 import { api } from "@/api/client";
-import type { CreateOrderPayload, DeliveryStatusResponse, Order } from "../types/order";
+import type {
+  CreateOrderPayload,
+  DeliveryStatusResponse,
+  Order,
+  PaymentConfirmation,
+  PaymentRedirect,
+} from "../types/order";
 
 export async function getUserOrders(): Promise<Order[]> {
   try {
@@ -30,15 +37,40 @@ export async function getDeliveryStatus(
   }
 }
 
-export async function createOrder(payload: CreateOrderPayload): Promise<Order> {
+// Returned instead of thrown: Next.js hides server action errors in production.
+function getErrorMessage(error: unknown, fallback: string): string {
+  if (!axios.isAxiosError(error)) return fallback;
+  const message = error.response?.data?.message;
+  return typeof message === "string" ? message : fallback;
+}
+
+/** Saves an unpaid order and returns the Stripe page where it is paid. */
+export async function startCheckout(
+  payload: CreateOrderPayload,
+): Promise<PaymentRedirect> {
   try {
-    const { data } = await api.post("/orders", payload);
-    return data;
-  } catch (error: any) {
-    console.error("Failed to create order:", error);
-    const message =
-      error.response?.data?.message || error.message || "Failed to create order";
-    throw new Error(Array.isArray(message) ? message.join(", ") : message);
+    const { data: order } = await api.post<Order>("/orders", payload);
+    const { data } = await api.post<{ url: string }>(
+      `/payments/orders/${order.id}/checkout`,
+    );
+    return { url: data.url };
+  } catch (error) {
+    const message = getErrorMessage(error, "Failed to start the payment.");
+    console.error("Failed to start checkout:", message);
+    return { error: message };
   }
 }
 
+export async function confirmPayment(
+  orderId: number,
+  sessionId: string,
+): Promise<PaymentConfirmation> {
+  try {
+    await api.post(`/payments/orders/${orderId}/confirm`, { sessionId });
+    return { paid: true };
+  } catch (error) {
+    const message = getErrorMessage(error, "Could not check the payment.");
+    console.error(`Failed to confirm payment for order ${orderId}:`, message);
+    return { paid: false, error: message };
+  }
+}

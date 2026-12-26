@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRightIcon, LockIcon, ShieldCheckIcon } from "lucide-react";
 import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/features/auth/hooks/useAuth";
-import { createOrder } from "@/features/order/services/orders";
+import { startCheckout } from "@/features/order/services/orders";
 import type { CartSummaryProps } from "../types/cart";
 
 export function CartSummary({
@@ -13,7 +13,6 @@ export function CartSummary({
   totalPrice,
   totalItems,
   deliveryFee = 0,
-  clearCart,
 }: CartSummaryProps) {
   const router = useRouter();
   const { user } = useAuth();
@@ -44,10 +43,15 @@ export function CartSummary({
         })),
       };
 
-      await createOrder(payload);
+      const result = await startCheckout(payload);
 
-      clearCart();
-      router.push(ROUTES.orders?.root || "/orders");
+      if ("error" in result) {
+        setErrorMessage(result.error);
+        return;
+      }
+
+      // The cart is cleared on return, once the payment is confirmed.
+      window.location.assign(result.url);
     } catch (error: unknown) {
       console.error("Checkout error:", error);
       setErrorMessage(
@@ -117,7 +121,7 @@ export function CartSummary({
           </>
         ) : (
           <>
-            <span>Place Order</span>
+            <span>Continue to Payment</span>
             <ArrowRightIcon className="h-4 w-4" />
           </>
         )}

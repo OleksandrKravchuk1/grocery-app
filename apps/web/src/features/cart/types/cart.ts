@@ -16,5 +16,4 @@ export interface CartSummaryProps {
   totalPrice: number;
   totalItems: number;
   deliveryFee?: number;
-  clearCart: () => void;
 }

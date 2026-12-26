@@ -6,6 +6,7 @@ import { DeliveriesModule } from 'src/deliveries/deliveries.module';
 @Module({
   imports: [DeliveriesModule],
   providers: [OrdersService],
-  controllers: [OrdersController]
+  controllers: [OrdersController],
+  exports: [OrdersService],
 })
 export class OrdersModule {}

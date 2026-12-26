@@ -9,6 +9,7 @@ import { OrdersModule } from './orders/orders.module';
 import { UsersModule } from './users/users.module';
 import { FavouritesModule } from './favourites/favourites.module';
 import { DeliveriesModule } from './deliveries/deliveries.module';
+import { PaymentsModule } from './payments/payments.module';
 
 @Module({
   imports: [
@@ -19,7 +20,8 @@ import { DeliveriesModule } from './deliveries/deliveries.module';
     OrdersModule,
     UsersModule,
     FavouritesModule,
-    DeliveriesModule
+    DeliveriesModule,
+    PaymentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

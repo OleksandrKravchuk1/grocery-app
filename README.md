@@ -45,13 +45,14 @@ Env files are never committed. Each app reads its own.
 - `EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY`
 - `ROLE_KEY` (secret, only for `src/scripts/seed.ts`)
 
-The `payment-sheet` Supabase function reads `STRIPE_SECRET_KEY` (secret) from the function's own secrets.
-
 **`apps/api/.env`**
 
 - `DATABASE_URL` (secret)
 - `DIRECT_URL` (secret)
 - `SUPABASE_URL`
+- `STRIPE_SECRET_KEY` (secret, use a `sk_test_` key for development)
+- `STRIPE_WEBHOOK_SECRET` (secret, needed once the API has a public address: point a Stripe webhook for `payment_intent.succeeded` at `/payments/webhook`)
+- `WEB_URL` (optional, where Stripe returns web customers, defaults to `http://localhost:3001`)
 - `PORT` (optional, defaults to 3000)
 
 **`apps/web/.env.local`**: see `apps/web/.env.example`.
