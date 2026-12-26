@@ -1,4 +1,4 @@
-﻿import { Injectable, Logger } from '@nestjs/common';
+﻿import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 
 @Injectable()
@@ -122,9 +122,16 @@ export class DeliveriesService {
     this.activeSimulations.set(orderId, initialTimeout);
   }
 
-  async getDeliveryStatus(orderId: number) {
-    return this.prisma.deliveries.findUnique({
-      where: { order_id: orderId },
+  async getDeliveryStatus(orderId: number, userId: string) {
+    const order = await this.prisma.orders.findFirst({
+      where: { id: orderId, user_id: userId },
+      include: { deliveries: true },
     });
+    // Same response for a missing order and someone else's order,
+    // so that order ids cannot be probed.
+    if (!order) {
+      throw new NotFoundException('Order not found');
+    }
+    return order.deliveries;
   }
 }
