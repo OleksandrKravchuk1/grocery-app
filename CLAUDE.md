@@ -6,11 +6,11 @@ Grabber is a grocery delivery product in a pnpm + Turborepo monorepo. `README.md
 
 | Path | Package | Stack |
 | --- | --- | --- |
-| `apps/mobile` | `@grabber/mobile` | Expo SDK 54, Expo Router, React Native 0.81, React 19.1 |
+| `apps/mobile` | `@grabber/mobile` | Expo SDK 58, Expo Router, React Native 0.88, React 19.3 |
 | `apps/api` | `@grabber/api` | NestJS 11, Prisma 6 |
 | `apps/web` | `@grabber/web` | Next.js 16, Payload CMS 3, Prisma 7, React 19.2, Tailwind 4 |
 
-React and Prisma versions differ between apps on purpose (Expo SDK 54 requires React 19.1.0). Do not align them.
+React and Prisma versions differ between apps on purpose (Expo SDK 58 requires React 19.3.0). Do not align them.
 
 ## Commands
 

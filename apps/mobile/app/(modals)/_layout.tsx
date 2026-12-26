@@ -1,6 +1,6 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
 import {router, Stack} from "expo-router";
-import {HeaderBackButton} from "@react-navigation/elements";
+import {HeaderBackButton} from "expo-router/react-navigation";
 
 const ModalLayout = () => {
     const { isDark } = useAppTheme();

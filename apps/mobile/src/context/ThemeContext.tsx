@@ -150,7 +150,7 @@ export function useThemeMode() {
 /** Force RN Appearance so useColorScheme() returns the chosen scheme everywhere */
 function applyColorScheme(mode: ThemeMode) {
   if (mode === "system") {
-    Appearance.setColorScheme(null); // reset to system default
+    Appearance.setColorScheme("unspecified"); // reset to system default
   } else {
     Appearance.setColorScheme(mode);
   }

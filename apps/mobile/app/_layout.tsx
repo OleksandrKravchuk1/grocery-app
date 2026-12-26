@@ -54,7 +54,6 @@ export default function RootLayout() {
                 <SearchFiltersProvider>
                   <View style={{ flex: 1 }}>
                     <Stack
-                      initialRouteName="(tabs)"
                       screenOptions={{
                         headerShown: false,
                       }}
