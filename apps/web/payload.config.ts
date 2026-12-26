@@ -52,5 +52,7 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL,
     },
+    // The API owns tables Payload does not know about (deliveries), and dev push would drop them.
+    push: false,
   }),
 });
