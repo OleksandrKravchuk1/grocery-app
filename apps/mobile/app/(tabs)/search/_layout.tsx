@@ -1,4 +1,5 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
+import { legacyHeaderBlur } from "@/src/utilities/headerBlur";
 import {Stack} from "expo-router";
 
 export default function SearchLayout() {
@@ -10,7 +11,7 @@ export default function SearchLayout() {
                 headerLargeTitle: true,
                 headerTransparent: true,
                 headerTintColor: isDark ? 'white' : 'black',
-                headerBlurEffect: isDark ? 'systemChromeMaterial' : 'light',
+                headerBlurEffect: legacyHeaderBlur(isDark ? 'systemChromeMaterial' : 'light'),
             }}
         >
             <Stack.Screen

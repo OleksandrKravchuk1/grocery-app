@@ -41,7 +41,7 @@ export default function OrderDetailScreen() {
       style={[styles.container, { backgroundColor: theme.screen }]}
       contentContainerStyle={[
         styles.content,
-        { paddingTop: Platform.OS === 'android' ? insets.top + 56 : 16, paddingBottom: insets.bottom + 24 }
+        { paddingTop: Platform.OS === 'android' ? insets.top + 56 : 16, paddingBottom: Platform.OS === "android" ? insets.bottom + 24 : 24 }
       ]}
       contentInsetAdjustmentBehavior="automatic"
       showsVerticalScrollIndicator={false}

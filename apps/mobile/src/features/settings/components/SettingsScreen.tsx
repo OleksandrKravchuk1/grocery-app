@@ -57,7 +57,7 @@ export function SettingsScreen() {
         styles.content,
         {
           paddingTop: Platform.OS === "android" ? insets.top + 56 : 16,
-          paddingBottom: insets.bottom + 24,
+          paddingBottom: Platform.OS === "android" ? insets.bottom + 24 : 24,
         },
       ]}
       contentInsetAdjustmentBehavior="automatic"

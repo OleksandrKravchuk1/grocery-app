@@ -6,6 +6,7 @@ import { FavoriteSignInPlaceholder } from "@/features/favorites/components/Favor
 import { ErrorView } from "@/src/components/ui/view/ErrorView";
 import { LoadingView } from "@/src/components/ui/view/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
+import { useInsets } from "@/src/hooks/useInsets";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { FavoriteEmptyComponent } from "@/src/features/favorites/components/FavoriteEmptyComponent";
 import { useFavoriteProducts } from "@/src/features/favorites/hooks/useFavoriteProducts";
@@ -13,6 +14,7 @@ import { ProductCard } from "@/src/features/product/components/ProductCard";
 
 export function FavoriteScreen() {
   const { colors: theme } = useAppTheme();
+  const { tabBarInset } = useInsets();
   const router = useRouter();
   const { session } = useAuth();
 
@@ -31,6 +33,7 @@ export function FavoriteScreen() {
       numColumns={2}
       contentContainerStyle={[
         styles.listContent,
+        { paddingBottom: tabBarInset + 16 },
         products.length === 0 && { flexGrow: 1, justifyContent: "center", paddingTop: 0 },
         { backgroundColor: theme.screen }
       ]}
@@ -66,7 +69,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 12,
     paddingTop: 150,
-    paddingBottom: 16,
   },
   itemWrapper: {
     width: "50%",

@@ -1,4 +1,5 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
+import { useInsets } from "@/src/hooks/useInsets";
 import { formatCardNumber, formatCvc, formatExpiry } from '@/src/utilities/formatCard';
 import { useForm, useStore } from '@tanstack/react-form';
 import React, { useState } from 'react';
@@ -11,6 +12,7 @@ import { FormInput } from './FormInput';
 
 export function AddCardForm({ onSave, onCancel }: AddCardFormProps) {
   const { colors: theme } = useAppTheme();
+  const { tabBarInset } = useInsets();
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -50,7 +52,7 @@ export function AddCardForm({ onSave, onCancel }: AddCardFormProps) {
     <ScrollView
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={styles.scrollContent}
+      contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarInset + 40 }]}
     >
       <View style={styles.header}>
         <Text style={[styles.headerTitle, { color: theme.text }]}>Add New Card</Text>
@@ -200,7 +202,6 @@ export function AddCardForm({ onSave, onCancel }: AddCardFormProps) {
 const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 16,
-    paddingBottom: 40,
   },
   header: {
     marginTop: 10,
