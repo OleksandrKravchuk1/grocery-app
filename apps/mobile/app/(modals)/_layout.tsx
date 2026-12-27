@@ -1,4 +1,5 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
+import { legacyHeaderBlur } from "@/src/utilities/headerBlur";
 import {router, Stack} from "expo-router";
 import {HeaderBackButton} from "expo-router/react-navigation";
 
@@ -8,7 +9,7 @@ const ModalLayout = () => {
     return (
         <Stack
             screenOptions={{
-                headerBlurEffect: isDark ? 'systemThickMaterialDark' : 'light',
+                headerBlurEffect: legacyHeaderBlur(isDark ? 'systemThickMaterialDark' : 'light'),
             }}
         >
             <Stack.Screen

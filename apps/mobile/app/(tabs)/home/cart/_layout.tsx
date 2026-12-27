@@ -1,4 +1,5 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
+import { legacyHeaderBlur } from "@/src/utilities/headerBlur";
 import { Stack } from "expo-router";
 
 export default function CartLayout() {
@@ -8,7 +9,7 @@ export default function CartLayout() {
       screenOptions={{
         headerTransparent: true,
         headerLargeTitleEnabled: true,
-        headerBlurEffect: isDark ? 'systemChromeMaterial' : 'light',
+        headerBlurEffect: legacyHeaderBlur(isDark ? 'systemChromeMaterial' : 'light'),
       }}
     >
       <Stack.Screen

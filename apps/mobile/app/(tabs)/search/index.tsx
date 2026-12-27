@@ -14,7 +14,7 @@ import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Tex
 
 export default function SearchScreen() {
     const { colors: theme } = useAppTheme();
-    const { topInset } = useInsets();
+    const { topInset, tabBarInset } = useInsets();
     const { favoriteIds, toggleFavorite } = useFavoriteProducts();
     const { filters } = useSearchFilters();
 
@@ -168,7 +168,7 @@ export default function SearchScreen() {
                     keyExtractor={(item) => item.id.toString()}
                     numColumns={2}
                     columnWrapperStyle={styles.row}
-                    contentContainerStyle={styles.listContent}
+                    contentContainerStyle={[styles.listContent, { paddingBottom: tabBarInset + 24 }]}
                     keyboardShouldPersistTaps="handled"
                     accessibilityRole="list"
                     accessibilityLabel="Search results"
@@ -239,7 +239,6 @@ const styles = StyleSheet.create({
     },
     listContent: {
         paddingTop: 8,
-        paddingBottom: 24,
     },
     row: {
         justifyContent: "space-between",

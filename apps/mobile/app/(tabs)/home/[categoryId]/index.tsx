@@ -2,6 +2,7 @@ import { CategoryEmptyComponent } from "@/features/category/components/CategoryE
 import { ErrorView } from "@/src/components/ui/view/ErrorView";
 import { LoadingView } from "@/src/components/ui/view/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
+import { useInsets } from "@/src/hooks/useInsets";
 import { useFavoriteProducts } from "@/src/features/favorites/hooks/useFavoriteProducts";
 import { ProductCard } from "@/src/features/product/components/ProductCard";
 import { useCategoryProducts } from "@/src/features/product/hooks/useCategoryProducts";
@@ -12,6 +13,7 @@ import Animated from "react-native-reanimated";
 
 export default function CategoryProductsScreen() {
   const { colors: theme } = useAppTheme();
+  const { tabBarInset } = useInsets();
   const { favoriteIds, toggleFavorite } = useFavoriteProducts();
 
   const parsedCategoryId = useNumericRouteParam("categoryId");
@@ -31,6 +33,7 @@ export default function CategoryProductsScreen() {
         numColumns={2}
         contentContainerStyle={[
           styles.listContent,
+          { paddingBottom: tabBarInset + 12 },
           products.length === 0 && { flexGrow: 1, justifyContent: "center", paddingTop: 0 }
         ]}
         accessibilityRole='list'

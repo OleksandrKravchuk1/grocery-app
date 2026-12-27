@@ -50,7 +50,7 @@ export function ProfileScreen() {
       style={[styles.scrollView, { backgroundColor: theme.screen }]}
       contentContainerStyle={[
         styles.content,
-        { paddingTop: Platform.OS === "android" ? insets.top + 56 : 0, paddingBottom: insets.bottom + 24 },
+        { paddingTop: Platform.OS === "android" ? insets.top + 56 : 0, paddingBottom: Platform.OS === "android" ? insets.bottom + 24 : 24 },
       ]}
       contentInsetAdjustmentBehavior="automatic"
       showsVerticalScrollIndicator={false}

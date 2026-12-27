@@ -1,5 +1,6 @@
 import { LoadingView } from '@/components/ui/view/LoadingView';
 import { useAppTheme } from "@/src/context/ThemeContext";
+import { useInsets } from "@/src/hooks/useInsets";
 import { AddCardForm } from '@/src/features/payment/components/AddCardForm';
 import { PaymentOptions } from '@/src/features/payment/components/PaymentOptions';
 import { SavedCardsCarousel } from '@/src/features/payment/components/SavedCardsCarousel';
@@ -15,11 +16,10 @@ import {
   View
 } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function PaymentScreen() {
   const { colors: theme } = useAppTheme();
-  const insets = useSafeAreaInsets();
+  const insets = useInsets();
   const [showAddCard, setShowAddCard] = useState(false);
 
   const {
@@ -69,7 +69,7 @@ export default function PaymentScreen() {
         >
           <ScrollView
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.scrollContent}
+            contentContainerStyle={{ paddingBottom: insets.tabBarInset + 40 }}
           >
             {/* Error Message banner */}
             {error && (
@@ -140,9 +140,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  scrollContent: {
-    paddingBottom: 40,
   },
   errorBanner: {
     flexDirection: 'row',

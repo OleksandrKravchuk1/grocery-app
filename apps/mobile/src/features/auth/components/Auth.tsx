@@ -4,17 +4,19 @@ import { AnimatedLogo } from "@/components/ui/AnimatedLogo";
 import { SubmitButton } from "@/src/components/ui/button/SubmitButton";
 import { InputRow } from "@/src/components/ui/row/InputRow";
 import { useAppTheme } from "@/src/context/ThemeContext";
+import { useInsets } from "@/src/hooks/useInsets";
 import { useAuthForm } from "@/src/features/auth/hooks/useAuthForm";
 
 export default function Auth() {
   const { form, handleSignIn, handleSignUp, isSubmitting } = useAuthForm();
   const { colors: theme } = useAppTheme();
+  const { tabBarInset } = useInsets();
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.screen }}>
       <ScrollView
         style={{ flex: 1 }}
-        contentContainerStyle={[styles.content]}
+        contentContainerStyle={[styles.content, { paddingBottom: tabBarInset + 28 }]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
@@ -121,7 +123,6 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: 16,
     paddingTop: 20,
-    paddingBottom: 28,
   },
   logoWrap: {
     alignItems: "center",

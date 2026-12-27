@@ -1,6 +1,7 @@
 import { palette } from "@/src/constants/colors";
 import { usePressAnimation } from "@/hooks/animations/usePressAnimation";
 import { useAppTheme } from "@/src/context/ThemeContext";
+import { useInsets } from "@/src/hooks/useInsets";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { CartItem } from "@/src/features/cart/components/CartItem";
 import { useCart } from "@/src/features/cart/context/CartContext";
@@ -8,11 +9,10 @@ import { getCartSubtotal } from "@/src/features/cart/utilities/cart";
 import { useRouter } from "expo-router";
 import { Alert, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export function CartScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
+  const { top, tabBarInset } = useInsets();
   const { colors: theme } = useAppTheme();
 
   const { user } = useAuth();
@@ -42,11 +42,11 @@ export function CartScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.screen }]}>
+    <View style={[styles.container, { backgroundColor: theme.screen, paddingBottom: tabBarInset }]}>
       <FlatList
         data={items}
         keyExtractor={(item) => item.key}
-        contentContainerStyle={[styles.listContent, { paddingTop: insets.top + 56 }]}
+        contentContainerStyle={[styles.listContent, { paddingTop: top + 56 }]}
         style={styles.list}
         accessibilityRole="list"
         accessibilityLabel="Cart items"

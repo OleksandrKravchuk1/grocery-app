@@ -1,4 +1,5 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
+import { legacyHeaderBlur } from "@/src/utilities/headerBlur";
 import { Stack } from "expo-router";
 
 export default function PaymentLayout() {
@@ -10,7 +11,7 @@ export default function PaymentLayout() {
         headerTitle: "Payment Methods",
         headerTransparent: true,
         headerLargeTitleEnabled: false,
-        headerBlurEffect: isDark ? "dark" : "light",
+        headerBlurEffect: legacyHeaderBlur(isDark ? "dark" : "light"),
       }}
     >
       <Stack.Screen
