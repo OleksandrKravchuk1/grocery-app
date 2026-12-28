@@ -1,7 +1,7 @@
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { getFavorites, removeFavorite } from "@/src/features/favorites/api/favorites";
 import { getFavoriteIds, toggleFavorite } from "@/src/features/favorites/services/favorites";
-import { getProductsByIds } from "@/src/features/product/api/products";
+import { mapProduct } from "@/src/features/product/api/products";
 import { Product } from "@/src/types/product";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
@@ -9,16 +9,10 @@ import { Alert } from "react-native";
 
 async function fetchFavoriteProducts(): Promise<Product[]> {
   const favorites = await getFavorites();
-  const productIds = (favorites ?? []).map((item) => item.product_id as number);
+  const products: Product[] = favorites.flatMap((item) => (item.products ? [mapProduct(item.products)] : []));
 
-  if (productIds.length === 0) return [];
-
-  const productsData = (await getProductsByIds(productIds)) as Product[];
-  const orderMap = new Map(productIds.map((id, index) => [id, index]));
-
-  return [...productsData].sort(
-    (a, b) => (orderMap.get(a.id) ?? 0) - (orderMap.get(b.id) ?? 0)
-  );
+  // The table allows the same product to be saved twice.
+  return [...new Map(products.map((product) => [product.id, product])).values()];
 }
 
 export function useFavoriteProducts() {

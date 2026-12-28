@@ -2,6 +2,7 @@ import { api } from "@/api/client";
 
 export type FavoriteRow = {
   product_id: number;
+  products: Record<string, unknown> | null;
 };
 
 export async function getFavorites() {

@@ -9,7 +9,7 @@ export class FavouritesService {
     return this.prisma.favourites.findMany({
       where: { user_id: userId },
       include: {
-        products: true,
+        products: { include: { media: true } },
       },
     });
   }
