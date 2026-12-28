@@ -16,7 +16,7 @@ export function ProductListFooter({ isLoading, isError, onRetry }: Props) {
 
   if (isError) {
     return (
-      <Pressable style={styles.footer} onPress={onRetry} accessibilityRole="button">
+      <Pressable style={styles.footer} onPress={onRetry} accessibilityRole="button" accessibilityLabel="Retry loading more products">
         <Text style={[styles.text, { color: theme.text }]}>Could not load more products. Tap to retry.</Text>
       </Pressable>
     );
