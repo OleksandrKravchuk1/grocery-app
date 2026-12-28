@@ -11,7 +11,7 @@ export function ProductList({ category_id }: CardListProps) {
   const { favoriteIds, isLoading: isFavoritesLoading, toggleFavorite } = useFavoriteProducts();
 
   if (isLoading || isFavoritesLoading) return <LoadingView accessibilityLabel="Loading products" />
-  if (isError || error) return <ErrorView message={error || "Failed to load products"} />
+  if (isError) return <ErrorView message={error || "Failed to load products"} />
 
   return (
     <FlatList

@@ -5,6 +5,7 @@ import { useAppTheme } from "@/src/context/ThemeContext";
 import { useInsets } from "@/src/hooks/useInsets";
 import { useFavoriteProducts } from "@/src/features/favorites/hooks/useFavoriteProducts";
 import { ProductCard } from "@/src/features/product/components/ProductCard";
+import { ProductListFooter } from "@/src/features/product/components/ProductListFooter";
 import { useCategoryProducts } from "@/src/features/product/hooks/useCategoryProducts";
 import { useFadeInSlideUp } from "@/src/hooks/animations/useFadeInSlideUp";
 import { useNumericRouteParam } from "@/src/hooks/useNumaricRouteParam";
@@ -17,7 +18,7 @@ export default function CategoryProductsScreen() {
   const { favoriteIds, toggleFavorite } = useFavoriteProducts();
 
   const parsedCategoryId = useNumericRouteParam("categoryId");
-  const { error, isError, isLoading, products } = useCategoryProducts(parsedCategoryId);
+  const { error, isError, isLoading, products, loadMore, isLoadingMore, isLoadMoreError } = useCategoryProducts(parsedCategoryId);
 
   const animatedStyle = useFadeInSlideUp(isLoading || isError);
 
@@ -54,6 +55,11 @@ export default function CategoryProductsScreen() {
           </View>
         )}
         ListEmptyComponent={<CategoryEmptyComponent />}
+        onEndReached={loadMore}
+        onEndReachedThreshold={0.5}
+        ListFooterComponent={
+          <ProductListFooter isLoading={isLoadingMore} isError={isLoadMoreError} onRetry={loadMore} />
+        }
       />
     </Animated.View>
   );

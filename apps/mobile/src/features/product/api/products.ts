@@ -1,8 +1,11 @@
 import { api } from '@/src/api/client';
-import { SearchSortBy } from "@/src/types/product";
+import { SearchProductItem, SearchSortBy } from "@/src/types/product";
 
-type SearchProductOptions = {
+export const PRODUCTS_PAGE_SIZE = 20;
+
+export type ProductFilters = {
   categoryId?: number | null;
+  search?: string;
   minPrice?: number | null;
   maxPrice?: number | null;
   sortBy?: SearchSortBy;
@@ -17,56 +20,22 @@ export const mapProduct = (item: any) => ({
     : '',
 });
 
-export async function getProducts() {
-  const { data } = await api.get('/products');
+export async function getProductsPage(
+  { sortBy, ...filters }: ProductFilters,
+  page: number,
+  signal?: AbortSignal,
+): Promise<SearchProductItem[]> {
+  const { data } = await api.get('/products', {
+    // axios leaves out null and undefined params.
+    params: {
+      ...filters,
+      sortBy: sortBy === "relevance" ? "title_asc" : sortBy,
+      skip: page * PRODUCTS_PAGE_SIZE,
+      take: PRODUCTS_PAGE_SIZE,
+    },
+    signal,
+  });
   return data.map(mapProduct);
-}
-
-export async function getProductsByCategoryId(category_id: number) {
-  const { data } = await api.get('/products');
-  const filtered = data.filter((p: any) => p.category_id === category_id);
-  return filtered.map(mapProduct);
-}
-
-export async function getProductsByIds(productIds: number[]) {
-  if (productIds.length === 0) return [];
-  const { data } = await api.get('/products');
-  const filtered = data.filter((p: any) => productIds.includes(p.id));
-  return filtered.map(mapProduct);
-}
-
-export async function searchProduct(query: string, options: SearchProductOptions = {}) {
-  const { data } = await api.get('/products');
-  let filtered = data;
-
-  if (query) {
-    const q = query.toLowerCase();
-    filtered = filtered.filter((p: any) => p.title.toLowerCase().includes(q));
-  }
-
-  if (options.categoryId != null) {
-    filtered = filtered.filter((p: any) => p.category_id === options.categoryId);
-  }
-
-  if (options.minPrice != null) {
-    filtered = filtered.filter((p: any) => p.price >= options.minPrice!);
-  }
-
-  if (options.maxPrice != null) {
-    filtered = filtered.filter((p: any) => p.price <= options.maxPrice!);
-  }
-
-  if (options.sortBy === "price_asc") {
-    filtered.sort((a: any, b: any) => a.price - b.price);
-  } else if (options.sortBy === "price_desc") {
-    filtered.sort((a: any, b: any) => b.price - a.price);
-  } else if (options.sortBy === "rating_desc") {
-    filtered.sort((a: any, b: any) => b.rating - a.rating);
-  } else {
-    filtered.sort((a: any, b: any) => a.title.localeCompare(b.title));
-  }
-
-  return filtered.slice(0, 40).map(mapProduct);
 }
 
 export async function getProductById(id: number | undefined) {
