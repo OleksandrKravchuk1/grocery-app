@@ -45,7 +45,7 @@ export default function Auth() {
                 />
                 {field.state.meta.isTouched && field.state.meta.errors.length > 0 && (
                   <Text style={[styles.errorText, { color: theme.danger }]}>
-                    {String(field.state.meta.errors[0])}
+                    {String(field.state.meta.errors[0]?.message)}
                   </Text>
                 )}
               </View>
@@ -67,7 +67,7 @@ export default function Auth() {
                 />
                 {field.state.meta.isTouched && field.state.meta.errors.length > 0 && (
                   <Text style={[styles.errorText, { color: theme.danger }]}>
-                    {String(field.state.meta.errors[0])}
+                    {String(field.state.meta.errors[0]?.message)}
                   </Text>
                 )}
               </View>

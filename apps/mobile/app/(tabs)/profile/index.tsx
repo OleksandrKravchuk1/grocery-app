@@ -1,4 +1,4 @@
-import Auth from "@/src/features/auth/components/Auth";
+import Auth from "@/features/auth/components/Auth";
 import { SignOutButton } from "@/src/components/ui/button/SignOutButton";
 import { ErrorView } from "@/src/components/ui/view/ErrorView";
 import { useAppTheme } from "@/src/context/ThemeContext";
