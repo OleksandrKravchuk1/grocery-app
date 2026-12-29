@@ -1,7 +1,7 @@
 import { SplashScreenView } from "@/src/components/SplashScreenView";
 import { OfflineBanner } from "@/src/components/ui/OfflineBanner";
 import { LocationProvider } from "@/src/context/LocationContext";
-import { SearchFiltersProvider } from "@/src/context/SearchFiltersContext";
+import { SearchFiltersProvider } from "@/src/features/search/hooks/useSearchFilters";
 import { ThemeProvider } from "@/src/context/ThemeContext";
 import { AuthProvider } from "@/src/features/auth/context/AuthContext";
 import { CartProvider } from "@/src/features/cart/context/CartContext";

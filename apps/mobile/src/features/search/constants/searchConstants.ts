@@ -1,6 +1,5 @@
-import { SearchSortBy } from "@/types/product";
-
-export type PricePreset = 'all' | 'under_10' | '10_25' | 'over_25';
+import { SearchSortBy } from "@/src/types/product";
+import { PricePreset } from "@/src/features/search/types/searchTypes";
 
 export const PRICE_PRESETS: { key: PricePreset; label: string }[] = [
   { key: "all", label: "All prices" },

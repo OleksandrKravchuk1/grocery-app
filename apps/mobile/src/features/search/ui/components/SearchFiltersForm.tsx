@@ -1,5 +1,6 @@
 import { Chip } from "@/src/components/ui/Chip";
-import { PRICE_PRESETS, PricePreset, SORT_OPTIONS } from "@/src/constants/search";
+import { PRICE_PRESETS, SORT_OPTIONS } from "@/src/features/search/constants/searchConstants";
+import { PricePreset } from "@/src/features/search/types/searchTypes";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { Category } from "@/src/types/category";
 import { SearchSortBy } from "@/src/types/product";

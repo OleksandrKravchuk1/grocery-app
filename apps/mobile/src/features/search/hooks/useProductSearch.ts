@@ -1,6 +1,6 @@
-import { useSearchFilters } from "@/src/context/SearchFiltersContext";
+import { useSearchFilters } from "@/src/features/search/hooks/useSearchFilters";
 import { useProductPages } from "@/src/features/product/hooks/useProductPages";
-import { getPriceRange } from "@/src/features/search/utilities/searchFilters";
+import { getPriceRange } from "@/src/features/search/utils/searchFilters";
 import { useEffect, useState } from "react";
 
 const DEBOUNCE_MS = 300;
