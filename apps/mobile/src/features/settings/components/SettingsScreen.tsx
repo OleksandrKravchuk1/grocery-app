@@ -1,8 +1,6 @@
-import { ThemeMode, useAppTheme } from "@/src/context/ThemeContext";
+import { useAppTheme } from "@/src/context/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import Constants from "expo-constants";
-import React, { useCallback, useEffect, useState } from "react";
+import { useSettings } from "@/src/features/settings/hooks/useSettings";
 import {
   Platform,
   Pressable,
@@ -13,42 +11,12 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-const NOTIFICATIONS_KEY = "@notifications_enabled";
-
-const THEME_OPTIONS: { value: ThemeMode; label: string; icon: string }[] = [
-  { value: "system", label: "System", icon: "phone-portrait-outline" },
-  { value: "light", label: "Light", icon: "sunny-outline" },
-  { value: "dark", label: "Dark", icon: "moon-outline" },
-];
+import { THEME_OPTIONS } from "../constants/settings";
 
 export function SettingsScreen() {
-  const { colors: theme, mode: themeMode, setMode: setThemeMode } = useAppTheme();
+  const { colors: theme } = useAppTheme();
   const insets = useSafeAreaInsets();
-
-  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
-
-  // Load notification preference
-  useEffect(() => {
-    (async () => {
-      try {
-        const stored = await AsyncStorage.getItem(NOTIFICATIONS_KEY);
-        if (stored !== null) setNotificationsEnabled(stored === "true");
-      } catch {
-        // ignore
-      }
-    })();
-  }, []);
-
-  const handleNotificationToggle = useCallback(
-    (value: boolean) => {
-      setNotificationsEnabled(value);
-      AsyncStorage.setItem(NOTIFICATIONS_KEY, String(value)).catch(() => {});
-    },
-    [],
-  );
-
-  const appVersion = Constants.expoConfig?.version ?? "1.0.0";
+  const { themeMode, setThemeMode, notificationsEnabled, toggleNotifications, appVersion, buildNumber } = useSettings();
 
   return (
     <ScrollView
@@ -125,7 +93,7 @@ export function SettingsScreen() {
           </View>
           <Switch
             value={notificationsEnabled}
-            onValueChange={handleNotificationToggle}
+            onValueChange={toggleNotifications}
             trackColor={{ false: theme.border, true: `${theme.accent}80` }}
             thumbColor={notificationsEnabled ? theme.accent : theme.muted}
             accessibilityLabel="Toggle push notifications"
@@ -159,7 +127,7 @@ export function SettingsScreen() {
         <View style={[styles.aboutRow, { borderBottomWidth: 0 }]}>
           <Text style={[styles.aboutLabel, { color: theme.text }]}>Build</Text>
           <Text style={[styles.aboutValue, { color: theme.muted }]}>
-            {Constants.expoConfig?.extra?.buildNumber ?? "1"}
+            {buildNumber}
           </Text>
         </View>
       </View>
