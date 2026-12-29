@@ -23,26 +23,68 @@ The app targets phones: iOS and Android.
 
 ## Architecture
 
-The code is organized by feature. Everything that belongs to one feature lives in `src/features/<feature>/`:
+```
+app/              # routes only (Expo Router): (tabs), (modals); outside src
+src/
+  api/            # client.ts, the shared axios instance
+  lib/            # logic and clients without React: supabase.ts, formatting, dates
+  features/       # auth, cart, order, product, search, ...; see "Inside a feature"
+  components/
+    ui/           # basic elements: buttons, chip, separator
+    form/         # form fields: text input, field with an error message
+    feedback/     # states: loading, error, empty, offline banner
+  constants/      # values shared by several features, and the theme (colors.ts)
+  context/        # app-wide context without domain logic: ThemeContext
+  hooks/          # shared hooks without domain logic: useInsets, animations/
+  types/          # types shared by several features
+  assets/         # images
+```
 
-| Folder | Contents |
+This is the target structure for all new code. Older files are still in other places:
+
+| Now | Belongs in |
 | --- | --- |
-| `api` | HTTP calls through `src/api/client.ts`, nothing else |
-| `services` | Logic on top of `api`: mapping, calculations, multi-step operations |
-| `hooks` | React Query queries and mutations, screen logic |
-| `components` | Screens (`CartScreen.tsx`) and the parts they are made of |
-| `context`, `schemas`, `types`, `constants`, `utilities` | Only when the feature needs them |
+| `components/ui/view/`, `components/ui/OfflineBanner.tsx` | `components/feedback/` |
+| `components/ui/row/InputRow.tsx` | `components/form/` |
+| `src/utilities/` | `src/lib/` |
+| `context/LocationContext.tsx` | `hooks/` of the `location` feature |
+| `constants/banners.ts` | `constants/` of the `banners` feature |
 
-- Create only the folders a feature needs.
-- A route file in `app/` only reads its params and renders a screen from `features/<feature>/components`, like `app/(tabs)/favourite/index.tsx`. Some older routes (search, checkout, product) still hold the whole screen; do not copy them.
+Do not add new files to the old places. Move an old file only when the task asks for it, and update every import in the same change.
+
+### Inside a feature
+
+Everything that belongs to one feature lives in `src/features/<feature>/`, sorted by role:
+
+```
+features/<feature>/
+  ui/
+    views/        # content of a screen, one per route or sheet: SearchView.tsx; a route in app/ renders it
+    components/   # building blocks for the views, one per file: SearchFiltersButton.tsx;
+                  #   when there are many, subfolders by part of the UI: list/, filter/, form/
+  hooks/          # one per file: React Query reads and mutations (useProductPages.ts), form logic,
+                  #   shared state with its context and provider (useSearchFilters.tsx)
+  api/            # HTTP calls through src/api/client.ts, nothing else; one file per entity
+  services/       # logic on top of api: multi-step operations, Supabase and Stripe calls
+  schemas/        # Zod schemas
+  constants/      # feature constants and form defaults: searchConstants.ts
+  utils/          # pure logic without React and requests: searchFilters.ts
+  types/          # feature types: searchTypes.ts
+```
+
+`features/search` follows this layout; use it as the example. Other features still have `components/` (now `ui/views/` and `ui/components/`), `utilities/` (now `utils/`) and `context/` (now `hooks/`). Put new files in the new folders; move the old ones only when the task asks for it.
+
+- A file name says what the file is about and its role: `searchConstants.ts`, not `constants.ts`. Components are in PascalCase, everything else in camelCase.
+- Create a folder when its first file appears.
+- A route file in `app/` only reads its params and renders a view from `features/<feature>/ui/views`, like `app/(tabs)/search/index.tsx`. Some older routes (checkout, product) still hold the whole screen; do not copy them.
 - Components get data from hooks and do not call `api` themselves.
-- Move code to the shared `src/components`, `src/hooks` or `src/utilities` once a second feature needs it.
+- Give each component one job. For example, a button that opens a sheet and the form inside that sheet are two files.
+- Move code to the shared `src/components`, `src/hooks` or `src/lib` once a second feature needs it.
 
 ## Native UI on iOS
 
 Build new iOS interface elements with SwiftUI components from `@expo/ui/swift-ui`, so that they look and behave like the system: buttons, menus, pickers, toggles, sheets, forms, settings-style lists.
 
-- The package is not installed yet. Before the first use, run `pnpm exec expo install @expo/ui`.
 - Wrap SwiftUI components in `Host`. Style them with modifiers from `@expo/ui/swift-ui/modifiers`, not with `StyleSheet`.
 - `@expo/ui/swift-ui` works only on iOS. Put that version in `Component.ios.tsx` and the Android version in `Component.tsx`, with the same props. Keep data and logic in a shared hook.
 - Use `glassEffect` only with a fallback: it needs iOS 26.
