@@ -1,4 +1,4 @@
-import { PricePreset } from "@/src/constants/search";
+import { PricePreset } from "@/src/features/search/types/searchTypes";
 import { SearchSortBy } from "@/src/types/product";
 
 export function parseNullableNumber(value: string | string[] | undefined) {

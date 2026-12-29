@@ -2,8 +2,7 @@ import { useAppTheme } from "@/src/context/ThemeContext";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Constants from "expo-constants";
 import { useEffect, useState } from "react";
-
-const NOTIFICATIONS_KEY = "@notifications_enabled";
+import { NOTIFICATIONS_KEY } from "../constants/settings";
 
 export function useSettings() {
   const { mode, setMode } = useAppTheme();

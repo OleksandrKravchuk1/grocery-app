@@ -1,4 +1,4 @@
-import { PricePreset } from "@/constants/search";
+import { PricePreset } from "@/src/features/search/types/searchTypes";
 import { SearchSortBy } from "@/types/product";
 import { createContext, ReactNode, useContext, useMemo, useState } from "react";
 
