@@ -1,100 +1,66 @@
-﻿import { useLocation } from "@/context/LocationContext";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useRef, useState } from "react";
-import { Animated } from "react-native";
+import { useLocation } from "@/src/context/LocationContext";
+import { DEFAULT_USER_COORD, RESTAURANT_COORD } from "@/src/features/order/constants/order";
+import { useDeliveryStatus } from "@/src/features/order/hooks/useDeliveryStatus";
+import { fetchRoute, type LatLng } from "@/src/features/order/services/routing";
+import { useEffect, useState } from "react";
 import { AnimatedRegion } from "react-native-maps";
-import { DEFAULT_USER_COORD, RESTAURANT_COORD } from "../constants/order";
-import { fetchRoute, LatLng } from "../services/routing";
-import { useDeliveryStatus } from "./useDeliveryStatus";
 
-export function useOrderTracking() {
-  const router = useRouter();
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const orderId = Number(id);
-
+export function useOrderTracking(orderId: number) {
   const { coords } = useLocation();
-  const USER_COORD = coords ?? DEFAULT_USER_COORD;
-
-  const initialRegion = {
-    latitude: (RESTAURANT_COORD.latitude + USER_COORD.latitude) / 2,
-    longitude: (RESTAURANT_COORD.longitude + USER_COORD.longitude) / 2,
-    latitudeDelta: Math.abs(RESTAURANT_COORD.latitude - USER_COORD.latitude) * 2.5 + 0.02,
-    longitudeDelta: Math.abs(RESTAURANT_COORD.longitude - USER_COORD.longitude) * 2.5 + 0.02,
-  };
+  const { latitude, longitude } = coords ?? DEFAULT_USER_COORD;
 
   const { data: delivery } = useDeliveryStatus(orderId);
+  const status = delivery?.status ?? "pending";
+  const isDelivered = status === "delivered";
+  const location = delivery?.location;
 
   const [routeCoords, setRouteCoords] = useState<LatLng[]>([]);
-  const [showRatingModal, setShowRatingModal] = useState(false);
   const [rating, setRating] = useState(0);
   const [isConfirmed, setIsConfirmed] = useState(false);
-
-  const modalSlide = useRef(new Animated.Value(300)).current;
-
-  const courierCoord = useRef(
-    new AnimatedRegion({
-      ...RESTAURANT_COORD,
-      latitudeDelta: 0.05,
-      longitudeDelta: 0.05,
-    })
-  ).current;
+  const [courierCoord] = useState(
+    () => new AnimatedRegion({ ...RESTAURANT_COORD, latitudeDelta: 0.05, longitudeDelta: 0.05 }),
+  );
 
   useEffect(() => {
-    async function loadRoute() {
-      const points = await fetchRoute(RESTAURANT_COORD, USER_COORD);
-      setRouteCoords(points);
-    }
-    loadRoute();
-  }, [USER_COORD.latitude, USER_COORD.longitude]);
+    let isCurrent = true;
+    void fetchRoute(RESTAURANT_COORD, { latitude, longitude }).then((points) => {
+      if (isCurrent) setRouteCoords(points);
+    });
+    return () => {
+      isCurrent = false;
+    };
+  }, [latitude, longitude]);
 
   useEffect(() => {
-    if (delivery?.location) {
-      courierCoord.timing({
-        latitude: delivery.location.latitude,
-        longitude: delivery.location.longitude,
+    if (!location) return;
+    courierCoord
+      .timing({
+        latitude: location.latitude,
+        longitude: location.longitude,
         latitudeDelta: 0.05,
         longitudeDelta: 0.05,
         duration: 2500,
         useNativeDriver: false,
         toValue: 0,
-      } as any).start();
-    }
-
-    if (delivery?.status === 'delivered') {
-      setShowRatingModal(true);
-      Animated.spring(modalSlide, {
-        toValue: 0,
-        useNativeDriver: true,
-        tension: 65,
-        friction: 11,
-      }).start();
-    }
-  }, [delivery?.location?.latitude, delivery?.location?.longitude, delivery?.status]);
-
-  function handleConfirm() {
-    setIsConfirmed(true);
-    setShowRatingModal(false);
-  }
-
-  function handleGoBack() {
-    router.back();
-  }
+      } as any)
+      .start();
+  }, [location, courierCoord]);
 
   return {
-    orderId,
-    status: delivery?.status ?? 'pending',
-    isDelivered: delivery?.status === 'delivered',
+    status,
+    isDelivered,
+    isConfirmed,
     routeCoords,
     courierCoord,
-    initialRegion,
-    RESTAURANT_COORD,
-    USER_COORD,
-    isConfirmed,
-    showRatingModal,
+    userCoord: { latitude, longitude },
+    initialRegion: {
+      latitude: (RESTAURANT_COORD.latitude + latitude) / 2,
+      longitude: (RESTAURANT_COORD.longitude + longitude) / 2,
+      latitudeDelta: Math.abs(RESTAURANT_COORD.latitude - latitude) * 2.5 + 0.02,
+      longitudeDelta: Math.abs(RESTAURANT_COORD.longitude - longitude) * 2.5 + 0.02,
+    },
     rating,
     setRating,
-    modalSlide,
-    handleConfirm,
-    handleGoBack,
+    confirmRating: () => setIsConfirmed(true),
   };
 }
