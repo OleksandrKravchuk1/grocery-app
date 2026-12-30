@@ -1,5 +1,5 @@
-import { OrdersScreen } from "@/src/features/order/components/OrdersScreen";
+import { OrdersView } from "@/src/features/order/ui/views/OrdersView";
 
 export default function ProfileOrdersRoute() {
-  return <OrdersScreen />;
+  return <OrdersView />;
 }

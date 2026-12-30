@@ -48,3 +48,11 @@ export function getStatusLabel(status: string) {
       return status;
   }
 }
+
+export function formatStatus(status: string) {
+  return status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
+}
+
+export function formatItemCount(count: number) {
+  return `${count} ${count === 1 ? 'item' : 'items'}`;
+}

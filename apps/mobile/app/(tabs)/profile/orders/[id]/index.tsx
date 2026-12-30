@@ -3,7 +3,7 @@ import { useLocation } from "@/context/LocationContext";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { OrderItemList } from "@/src/features/order/components/OrderItemList";
 import { OrderTimeline } from "@/src/features/order/components/OrderTimeline";
-import { useDeliveryStatus } from "@/src/features/order/hooks/useDeliveryStatus.query";
+import { useDeliveryStatus } from "@/src/features/order/hooks/useDeliveryStatus";
 import { useOrder } from "@/src/features/order/hooks/useOrder";
 import { formatDate, getStatusColor } from "@/src/features/order/utilities/orders";
 import { Ionicons } from "@expo/vector-icons";
