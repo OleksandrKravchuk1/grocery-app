@@ -1,5 +1,5 @@
-import { LocationPickerModalView } from "@/src/features/location/components/LoacationPickerModalView";
+import { LocationPickerView } from "@/src/features/location/ui/views/LocationPickerView";
 
-export default function LocationPickerModal() {
-  return <LocationPickerModalView />
+export default function LocationPickerRoute() {
+  return <LocationPickerView />;
 }

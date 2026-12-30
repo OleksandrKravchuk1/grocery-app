@@ -17,7 +17,7 @@ type LocationContextValue = {
 const LocationContext = createContext<LocationContextValue | undefined>(undefined);
 
 export function LocationProvider({ children }: { children: ReactNode }) {
-  const [address, setAddress] = useState('Your Address...');
+  const [address, setAddress] = useState('Choose address');
   const [coords, setCoords] = useState<Coords | null>(null);
   const isHydratedRef = useRef(false);
   const latestUpdateRef = useRef(0);

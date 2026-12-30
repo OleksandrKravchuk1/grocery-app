@@ -10,7 +10,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useState } from "react";
-import { View } from "react-native";
+import { Platform, View } from "react-native";
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -74,6 +74,12 @@ export default function RootLayout() {
                           headerLargeTitle: false,
                           headerTransparent: true,
                           headerBlurEffect: "light",
+                          // The sheet is set here, because the first screen of a nested stack is always a card.
+                          ...(Platform.OS === "ios" && {
+                            presentation: "formSheet",
+                            sheetAllowedDetents: [0.65, 1],
+                            sheetGrabberVisible: true,
+                          }),
                         }}
                       />
                     </Stack>
