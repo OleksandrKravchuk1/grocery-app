@@ -3,24 +3,32 @@ import { Text, TextField, useNativeState, VStack } from "@expo/ui/swift-ui";
 import { accessibilityLabel, font, foregroundStyle } from "@expo/ui/swift-ui/modifiers";
 import type { ComponentProps } from "react";
 
-type Props = {
+type Props = Pick<ComponentProps<typeof TextField>, "axis" | "modifiers"> & {
   label: string;
-  initialValue: string;
+  placeholder?: string;
+  initialValue?: string;
   error?: string;
   onChange: (value: string) => void;
-  modifiers?: ComponentProps<typeof TextField>["modifiers"];
 };
 
-export function ProfileTextRow({ label, initialValue, error, onChange, modifiers = [] }: Props) {
+export function TextRow({
+  label,
+  placeholder = label,
+  initialValue = "",
+  error,
+  onChange,
+  axis,
+  modifiers = [],
+}: Props) {
   const { colors: theme } = useAppTheme();
-  // The native field owns its text, so the value is passed only once.
   const text = useNativeState(initialValue);
 
   return (
     <VStack alignment="leading" spacing={4}>
       <TextField
         text={text}
-        placeholder={label}
+        placeholder={placeholder}
+        axis={axis}
         onTextChange={onChange}
         modifiers={[accessibilityLabel(label), ...modifiers]}
       />
