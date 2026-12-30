@@ -1,19 +1,12 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
+import type { CartItemRowProps } from "@/src/features/cart/types/cartTypes";
 import { Feather } from "@expo/vector-icons";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
-type Props = {
-  title: string;
-  price: number;
-  quantity: number;
-  image: string;
-  onIncrease: () => void;
-  onDecrease: () => void;
-  onRemove: () => void;
-}
-
-export function CartItem({ price, title, image, quantity, onIncrease, onDecrease, onRemove }: Props) {
+export function CartItemRow({ item, onQuantityChange, onRemove }: CartItemRowProps) {
   const { colors: theme } = useAppTheme();
+  const { product, quantity } = item;
+  const { title, image } = product;
 
   return (
     <View style={[styles.card, { backgroundColor: theme.imageContainer }]}>
@@ -25,7 +18,7 @@ export function CartItem({ price, title, image, quantity, onIncrease, onDecrease
         <Text numberOfLines={1} style={[styles.title, { color: theme.text }]}>
           {quantity} {title}
         </Text>
-        <Text style={[styles.price, { color: theme.text }]}>${price.toFixed(2)}</Text>
+        <Text style={[styles.price, { color: theme.text }]}>${(product.price * quantity).toFixed(2)}</Text>
       </View>
 
       <View style={[styles.controls, {
@@ -33,7 +26,7 @@ export function CartItem({ price, title, image, quantity, onIncrease, onDecrease
         borderColor: theme.controlBorder
       }]}>
         <Pressable hitSlop={8}
-          onPress={quantity === 1 ? onRemove : onDecrease}
+          onPress={quantity === 1 ? onRemove : () => onQuantityChange(quantity - 1)}
           style={styles.iconButton}
           accessibilityRole="button"
           accessibilityLabel={quantity === 1 ? `Remove ${title} from cart` : `Decrease ${title} quantity`}
@@ -52,7 +45,7 @@ export function CartItem({ price, title, image, quantity, onIncrease, onDecrease
           {quantity}
         </Text>
         <Pressable hitSlop={8}
-          onPress={onIncrease}
+          onPress={() => onQuantityChange(quantity + 1)}
           style={styles.iconButton}
           accessibilityRole="button"
           accessibilityLabel={`Increase ${title} quantity`}

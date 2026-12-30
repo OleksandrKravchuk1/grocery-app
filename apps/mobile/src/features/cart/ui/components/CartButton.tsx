@@ -3,8 +3,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, View, Text } from "react-native";
 
-import { useCart } from "@/src/features/cart/context/CartContext";
-import { getCartItemCount } from "@/src/features/cart/utilities/cart";
+import { useCart } from "@/src/features/cart/hooks/useCart";
+import { getCartItemCount } from "@/src/features/cart/utils/cartItems";
 
 export function CartButton() {
   const { colors: theme } = useAppTheme();

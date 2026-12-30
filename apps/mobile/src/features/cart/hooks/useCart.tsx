@@ -1,4 +1,4 @@
-import { addItem, getItemQuantity, normalizeCartItems, removeItem, updateItemQuantity } from "@/src/features/cart/utilities/cart";
+import { addItem, getItemQuantity, normalizeCartItems, removeItem, updateItemQuantity } from "@/src/features/cart/utils/cartItems";
 import { CartItem, Product } from "@/src/types/product";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";

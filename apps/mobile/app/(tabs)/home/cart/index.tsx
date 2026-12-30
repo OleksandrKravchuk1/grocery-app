@@ -1,4 +1,5 @@
-import { CartScreen } from "@/src/features/cart/components/CartScreen";
-export default function Index() {
-  return <CartScreen />;
-};
+import { CartView } from "@/src/features/cart/ui/views/CartView";
+
+export default function CartRoute() {
+  return <CartView />;
+}

@@ -11,7 +11,7 @@ import { getMockBadges } from "@/features/product/services/product";
 import { ErrorView } from "@/src/components/ui/view/ErrorView";
 import { LoadingView } from "@/src/components/ui/view/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { useCart } from "@/src/features/cart/context/CartContext";
+import { useCart } from "@/src/features/cart/hooks/useCart";
 import { ProductBadges } from "@/src/features/product/components/ProductBadges";
 import { useProduct } from "@/src/features/product/hooks/useProduct";
 import { ProductBadge } from "@/types/product";
