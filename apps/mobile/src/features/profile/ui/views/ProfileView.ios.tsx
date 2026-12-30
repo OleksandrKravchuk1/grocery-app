@@ -1,8 +1,8 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { PROFILE_MENU } from "@/src/features/profile/constants/profileConstants";
 import { useProfileOverview } from "@/src/features/profile/hooks/useProfileOverview";
-import { ProfileMenuRow } from "@/src/features/profile/ui/components/ProfileMenuRow.ios";
-import { ProfileSummaryRow } from "@/src/features/profile/ui/components/ProfileSummaryRow.ios";
+import { ProfileMenuItem } from "@/src/features/profile/ui/components/menu/ProfileMenuItem.ios";
+import { ProfileHeader } from "@/src/features/profile/ui/components/header/ProfileHeader.ios";
 import { Button, Form, Host, LabeledContent, Section, Text } from "@expo/ui/swift-ui";
 import { router } from "expo-router";
 
@@ -15,7 +15,7 @@ export function ProfileView() {
     <Host style={{ flex: 1 }} colorScheme={isDark ? "dark" : "light"} seedColor={theme.accent}>
       <Form>
         <Section>
-          <ProfileSummaryRow firstName={firstName} lastName={lastName} email={email} />
+          <ProfileHeader firstName={firstName} lastName={lastName} email={email} />
         </Section>
 
         <Section title="Activity">
@@ -32,7 +32,7 @@ export function ProfileView() {
 
         <Section title="Account">
           {PROFILE_MENU.map((item) => (
-            <ProfileMenuRow
+            <ProfileMenuItem
               key={item.label}
               label={item.label}
               symbol={item.symbol}

@@ -79,6 +79,7 @@ features/<feature>/
 - A route file in `app/` only reads its params and renders a view from `features/<feature>/ui/views`, like `app/(tabs)/search/index.tsx`. Some older routes (checkout, product) still hold the whole screen; do not copy them.
 - Components get data from hooks and do not call `api` themselves.
 - Give each component one job. For example, a button that opens a sheet and the form inside that sheet are two files.
+- When a folder has more than about five files, split it by part of the screen: `ui/components/header/`, `menu/`, `form/`. A single file stays in the folder without a subfolder.
 - Move code to the shared `src/components`, `src/hooks` or `src/lib` once a second feature needs it.
 
 ## Native UI on iOS
@@ -87,6 +88,9 @@ Build new iOS interface elements with SwiftUI components from `@expo/ui/swift-ui
 
 - Wrap SwiftUI components in `Host`. Style them with modifiers from `@expo/ui/swift-ui/modifiers`, not with `StyleSheet`.
 - `@expo/ui/swift-ui` works only on iOS. Put that version in `Component.ios.tsx` and the Android version in `Component.tsx`, with the same props. Keep data and logic in a shared hook.
+- A pair has the same base name and the same exported name, for example `ProfileHeader.tsx` and `ProfileHeader.ios.tsx`. TypeScript checks only the `.tsx` file, so a different export name in the `.ios` file is not reported; `pnpm exec expo export --platform ios` finds it only at build time, when the import fails.
+- A component with no Android counterpart is `Component.ios.tsx` as well. Import it with the explicit `.ios` suffix, so that the import resolves on iOS only.
+- Keep both files of a pair in the same folder. Name the folder after the part of the screen they show, such as `header/`, `menu/` or `form/`.
 - Use `glassEffect` only with a fallback: it needs iOS 26.
 - Keep product grids and other long lists on `FlatList`.
 - Convert an existing screen only when the task asks for it.

@@ -1,9 +1,9 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { PROFILE_MENU } from "@/src/features/profile/constants/profileConstants";
 import { useProfileOverview } from "@/src/features/profile/hooks/useProfileOverview";
-import { ProfileHeader } from "@/src/features/profile/ui/components/ProfileHeader";
-import { ProfileMenuItem } from "@/src/features/profile/ui/components/ProfileMenuItem";
-import { ProfileStats } from "@/src/features/profile/ui/components/ProfileStats";
+import { ProfileHeader } from "@/src/features/profile/ui/components/header/ProfileHeader";
+import { ProfileMenuItem } from "@/src/features/profile/ui/components/menu/ProfileMenuItem";
+import { ProfileStats } from "@/src/features/profile/ui/components/stats/ProfileStats";
 import { router } from "expo-router";
 import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

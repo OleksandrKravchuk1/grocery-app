@@ -3,6 +3,7 @@ import { fetchProfile, saveProfile } from "@/src/features/profile/services/profi
 import type { GenderOption, ProfileFormValues } from "@/src/types/profile";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
+import * as Haptics from "expo-haptics";
 import { Alert } from "react-native";
 
 export type { GenderOption, ProfileFormValues } from "@/src/types/profile";
@@ -57,6 +58,7 @@ export function useProfile() {
   const mutation = useMutation({
     mutationFn: (values: ProfileFormValues) => saveProfile(values),
     onSuccess: () => {
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       Alert.alert("Done", "Profile saved successfully");
       void queryClient.invalidateQueries({ queryKey: profileKeys.byUser(user?.id ?? "") });
     },
@@ -70,7 +72,6 @@ export function useProfile() {
   return {
     profileDefaults: query.data ?? EMPTY_PROFILE,
     isLoading: query.isLoading,
-    // A failed refetch keeps the loaded profile on the screen.
     isError: query.isLoadingError,
     refetch: query.refetch,
     isSaving: mutation.isPending,

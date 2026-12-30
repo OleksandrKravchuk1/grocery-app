@@ -20,7 +20,7 @@ function FieldError({ errors }: { errors: any[] }) {
   return <Text style={styles.errorText}>{message}</Text>;
 }
 
-export function EditProfileScreen() {
+export function EditProfileView() {
   const { user } = useAuth();
   const { form, isLoading, isError, refetch, isSaving } = useProfileForm();
   const { colors: theme } = useAppTheme();

@@ -18,7 +18,7 @@ type Props = {
   email: string;
 };
 
-export function ProfileSummaryRow({ firstName, lastName, email }: Props) {
+export function ProfileHeader({ firstName, lastName, email }: Props) {
   const { colors: theme } = useAppTheme();
   const initials = getInitials(firstName, lastName);
 

@@ -1,5 +1,5 @@
-import { EditProfileScreen } from "@/src/features/profile/components/EditProfileScreen";
+import { EditProfileView } from "@/src/features/profile/ui/views/EditProfileView";
 
 export default function EditProfileRoute() {
-  return <EditProfileScreen />;
+  return <EditProfileView />;
 }
