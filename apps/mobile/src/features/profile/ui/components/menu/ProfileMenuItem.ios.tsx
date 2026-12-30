@@ -16,7 +16,7 @@ function ProfileIcon({ symbol }: { symbol: SFSymbol }) {
   );
 }
 
-export function ProfileMenuRow({ label, symbol, onPress }: Props) {
+export function ProfileMenuItem({ label, symbol, onPress }: Props) {
   const { colors: theme } = useAppTheme();
 
   return (

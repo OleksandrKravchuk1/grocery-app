@@ -1,33 +1,22 @@
-import { signInFormSchema } from "@/src/features/auth/schemas/auth";
 import { useProfile } from "@/src/features/profile/hooks/useProfile";
-import { GenderOption } from "@/src/types/profile";
+import { profileFormSchema } from "@/src/features/profile/schemas/profileSchema";
 import { useForm } from "@tanstack/react-form";
-import { useEffect } from "react";
+import { router } from "expo-router";
 
 export function useProfileForm() {
   const { profileDefaults, isLoading, isError, refetch, isSaving, saveProfile } = useProfile();
 
+  // The form takes new defaults by itself until the user starts typing.
   const form = useForm({
-    defaultValues: {
-      firstName: "",
-      lastName: "",
-      phone: "",
-      gender: "Other" as GenderOption,
-      birthday: "",
-    },
+    defaultValues: profileDefaults,
     validators: {
-      onSubmit: signInFormSchema,
+      onSubmit: profileFormSchema,
     },
     onSubmit: async ({ value }) => {
       await saveProfile(value);
+      router.back();
     },
   });
-
-  useEffect(() => {
-    if (!isLoading && profileDefaults) {
-      form.reset(profileDefaults);
-    }
-  }, [isLoading, profileDefaults]);
 
   return {
     form,
