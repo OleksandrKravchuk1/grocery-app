@@ -17,11 +17,19 @@ const ModalLayout = () => {
       <Stack.Screen
         name="location-picker"
         options={{
-          presentation: 'modal',
           headerShown: true,
-          headerLargeTitle: true,
+          headerLargeTitle: false,
           headerTransparent: true,
           headerTitle: 'Location',
+          // iOS only: replaces headerLeft there.
+          unstable_headerLeftItems: () => [
+            {
+              type: 'button',
+              label: 'Close',
+              icon: { type: 'sfSymbol', name: 'xmark' },
+              onPress: () => router.back(),
+            },
+          ],
           headerLeft: (props) => (
             <HeaderBackButton
               {...props}

@@ -1,5 +1,5 @@
 import { CartButton } from "@/src/features/cart/ui/components/CartButton";
-import { AddressView } from "@/features/location/components/AddressView";
+import { AddressView } from "@/src/features/location/ui/views/AddressView";
 import { ErrorView } from "@/src/components/ui/view/ErrorView";
 import { LoadingView } from "@/src/components/ui/view/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";

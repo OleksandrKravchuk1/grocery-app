@@ -2,7 +2,7 @@ import { useLocation } from "@/context/LocationContext";
 import * as Location from "expo-location";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { MapPressEvent, Region } from "react-native-maps";
+import type { Region } from "react-native-maps";
 import { useReverseGeocode } from "./useReverseGeocode";
 
 type Coords = { latitude: number; longitude: number };
@@ -48,9 +48,9 @@ export function useCurrentLocation() {
     return () => { cancelled = true; };
   }, []);
 
-  const onMapPress = async (e: MapPressEvent) => {
-    const coords = e.nativeEvent.coordinate;
-    setPicked(coords);
+  // Also called when the marker is dragged to a new place.
+  const onMapPress = (event: { nativeEvent: { coordinate: Coords } }) => {
+    setPicked(event.nativeEvent.coordinate);
   };
 
   const onConfirm = () => {
