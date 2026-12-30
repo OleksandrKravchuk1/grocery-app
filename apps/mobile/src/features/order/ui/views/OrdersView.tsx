@@ -1,14 +1,14 @@
 import { ErrorView } from '@/src/components/ui/view/ErrorView';
 import { LoadingView } from '@/src/components/ui/view/LoadingView';
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { OrderCard } from '@/src/features/order/components/OrderCard';
+import { OrderCard } from '@/src/features/order/ui/components/list/OrderCard';
 import { useOrders } from "@/src/features/order/hooks/useOrders";
 import { FlatList, StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { OrderEmptyComponent } from './OrderEmptyComponent';
+import { OrdersEmpty } from '@/src/features/order/ui/components/list/OrdersEmpty';
 
-export function OrdersScreen() {
+export function OrdersView() {
   const { colors: theme } = useAppTheme();
   const insets = useSafeAreaInsets();
 
@@ -32,7 +32,7 @@ export function OrdersScreen() {
           { paddingTop: insets.top + 56, paddingBottom: insets.bottom + 20 }
         ]}
         showsVerticalScrollIndicator={false}
-        ListEmptyComponent={OrderEmptyComponent}
+        ListEmptyComponent={OrdersEmpty}
       />
     </Animated.View>
   );
@@ -44,16 +44,5 @@ const styles = StyleSheet.create({
   },
   listContent: {
     paddingHorizontal: 16,
-  },
-  shopButton: {
-    marginTop: 24,
-    paddingHorizontal: 32,
-    paddingVertical: 14,
-    borderRadius: 8,
-  },
-  shopButtonText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: '600',
   },
 });

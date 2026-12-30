@@ -1,28 +1,20 @@
 import { Separator } from "@/src/components/ui/Separator";
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { formatDate, getStatusColor } from "@/src/features/order/utilities/orders";
+import { useOrderStatus } from "@/src/features/order/hooks/useOrderStatus";
+import {
+  formatDate,
+  formatItemCount,
+  formatStatus,
+  getStatusColor,
+} from "@/src/features/order/utilities/orders";
 import { Order } from "@/src/types/order";
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter, useSegments } from "expo-router";
+import { router } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useDeliveryStatus } from "../hooks/useDeliveryStatus.query";
 
 export function OrderCard({ item }: { item: Order }) {
   const { colors: theme } = useAppTheme();
-  const router = useRouter();
-  const segments = useSegments() as string[];
-
-  const orderId = Number(item.id);
-
-  const { data: delivery } = useDeliveryStatus(orderId);
-  const currentStatus = delivery?.status ?? item.status ?? 'pending';
-
-  // Determine which tab stack we're in (profile or menu)
-  const tabRoot = segments[1] === "profile" ? "profile" : "menu";
-
-  const handleOnPress = () => {
-    router.push(`/${tabRoot}/orders/${item.id}` as any)
-  }
+  const currentStatus = useOrderStatus(item);
 
   return (
     <Pressable
@@ -33,7 +25,8 @@ export function OrderCard({ item }: { item: Order }) {
           opacity: pressed ? 0.8 : 1,
         },
       ]}
-      onPress={handleOnPress}
+      onPress={() => router.push(`/profile/orders/${item.id}`)}
+      accessibilityRole="button"
     >
       <View style={styles.orderHeader}>
         <View style={styles.orderInfo}>
@@ -51,7 +44,7 @@ export function OrderCard({ item }: { item: Order }) {
           ]}
         >
           <Text style={[styles.statusText, { color: getStatusColor(currentStatus, theme) }]}>
-            {currentStatus?.charAt(0).toUpperCase() + currentStatus?.slice(1).toLowerCase()}
+            {formatStatus(currentStatus)}
           </Text>
         </View>
       </View>
@@ -60,7 +53,7 @@ export function OrderCard({ item }: { item: Order }) {
 
       <View style={styles.orderContent}>
         <Text style={[styles.itemCount, { color: theme.muted }]}>
-          {item.order_items?.length || 0} item{item.order_items?.length !== 1 ? 's' : ''}
+          {formatItemCount(item.order_items?.length ?? 0)}
         </Text>
         <Text style={[styles.totalPrice, { color: theme.text }]}>
           ${item.total_price.toFixed(2)}

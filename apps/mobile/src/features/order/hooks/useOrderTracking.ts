@@ -5,7 +5,7 @@ import { Animated } from "react-native";
 import { AnimatedRegion } from "react-native-maps";
 import { DEFAULT_USER_COORD, RESTAURANT_COORD } from "../constants/order";
 import { fetchRoute, LatLng } from "../services/routing";
-import { useDeliveryStatus } from "./useDeliveryStatus.query";
+import { useDeliveryStatus } from "./useDeliveryStatus";
 
 export function useOrderTracking() {
   const router = useRouter();

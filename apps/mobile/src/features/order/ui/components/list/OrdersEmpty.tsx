@@ -3,7 +3,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export function OrderEmptyComponent() {
+export function OrdersEmpty() {
   const { colors: theme } = useAppTheme();
   const insets = useSafeAreaInsets();
   return (
