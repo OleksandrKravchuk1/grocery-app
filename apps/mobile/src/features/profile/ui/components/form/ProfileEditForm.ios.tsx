@@ -2,7 +2,7 @@ import { useAppTheme } from "@/src/context/ThemeContext";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { useProfileForm } from "@/src/features/profile/hooks/useProfileForm";
 import { ProfileBirthdayRow } from "@/src/features/profile/ui/components/form/ProfileBirthdayRow.ios";
-import { ProfileTextRow } from "@/src/features/profile/ui/components/form/ProfileTextRow.ios";
+import { TextRow } from "@/src/components/form/TextRow.ios";
 import type { GenderOption } from "@/src/types/profile";
 import { Button, Form, Host, LabeledContent, Picker, Section, Text } from "@expo/ui/swift-ui";
 import {
@@ -29,7 +29,7 @@ export function ProfileEditForm() {
         <Section title="Personal data">
           <form.Field name="firstName">
             {(field) => (
-              <ProfileTextRow
+              <TextRow
                 label="Name"
                 initialValue={field.state.value}
                 error={field.state.meta.errors[0]?.message}
@@ -40,7 +40,7 @@ export function ProfileEditForm() {
           </form.Field>
           <form.Field name="lastName">
             {(field) => (
-              <ProfileTextRow
+              <TextRow
                 label="Surname"
                 initialValue={field.state.value}
                 error={field.state.meta.errors[0]?.message}
@@ -82,7 +82,7 @@ export function ProfileEditForm() {
         <Section title="Contact">
           <form.Field name="phone">
             {(field) => (
-              <ProfileTextRow
+              <TextRow
                 label="Phone number"
                 initialValue={field.state.value}
                 error={field.state.meta.errors[0]?.message}

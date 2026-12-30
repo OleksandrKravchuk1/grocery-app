@@ -1,5 +1,5 @@
-import { SupportScreen } from "@/src/features/support/components/SupportScreen";
+import { SupportView } from "@/src/features/support/ui/views/SupportView";
 
 export default function SupportRoute() {
-  return <SupportScreen />;
+  return <SupportView />;
 }
