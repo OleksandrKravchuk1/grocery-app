@@ -6,6 +6,9 @@ export type Order = {
     total_price: number;
     status: string;
     created_at: string;
+    delivery_address: string | null;
+    delivery_lat: number | null;
+    delivery_lng: number | null;
     order_items?: {
         id: string;
         product_id: number;

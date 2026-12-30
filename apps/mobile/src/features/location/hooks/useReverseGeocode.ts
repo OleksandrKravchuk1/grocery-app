@@ -12,7 +12,8 @@ async function resolveAddress(coords: Coords): Promise<string> {
     const first = result[0];
     if (!first) return "Selected location";
 
-    const parts = [first.street, first.city, first.region]
+    const street = [first.street, first.streetNumber].filter(Boolean).join(" ");
+    const parts = [street, first.city, first.region]
       .map((p) => p?.trim())
       .filter(Boolean) as string[];
 

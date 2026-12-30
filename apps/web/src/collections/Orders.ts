@@ -21,5 +21,17 @@ export const Orders: CollectionConfig = {
       name: "status",
       type: "text",
     },
+    {
+      name: "deliveryAddress",
+      type: "text",
+    },
+    {
+      name: "deliveryLat",
+      type: "number",
+    },
+    {
+      name: "deliveryLng",
+      type: "number",
+    },
   ],
 };

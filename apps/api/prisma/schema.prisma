@@ -113,6 +113,9 @@ model orders {
   total_price                   Decimal?                        @db.Decimal
   status                        String?                         @db.VarChar
   updated_at                    DateTime                        @default(now()) @db.Timestamptz(3)
+  delivery_address              String?                         @db.VarChar
+  delivery_lat                  Decimal?                        @db.Decimal
+  delivery_lng                  Decimal?                        @db.Decimal
   order_items                   order_items[]
   payload_locked_documents_rels payload_locked_documents_rels[]
   deliveries                    deliveries?

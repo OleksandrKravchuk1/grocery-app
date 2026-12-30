@@ -3,9 +3,14 @@ import {
   IsArray,
   IsIn,
   IsInt,
+  IsLatitude,
+  IsLongitude,
+  IsNotEmpty,
   IsNumber,
   IsOptional,
   IsPositive,
+  IsString,
+  MaxLength,
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
@@ -25,6 +30,19 @@ class OrderItemDto {
   price?: number;
 }
 
+class DeliveryAddressDto {
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(300)
+  text!: string;
+
+  @IsLatitude()
+  latitude!: number;
+
+  @IsLongitude()
+  longitude!: number;
+}
+
 export class CreateOrderDto {
   @IsOptional()
   @IsNumber()
@@ -33,6 +51,12 @@ export class CreateOrderDto {
   @IsOptional()
   @IsIn(DELIVERY_TYPES)
   deliveryType?: DeliveryType;
+
+  // Optional, because the web checkout does not ask for an address yet.
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => DeliveryAddressDto)
+  deliveryAddress?: DeliveryAddressDto;
 
   @IsArray()
   @ArrayNotEmpty()

@@ -64,6 +64,13 @@ export function OrderDetailsView({ id }: { id: string }) {
         )}
       </View>
 
+      {order.delivery_address ? (
+        <View style={[styles.card, { backgroundColor: theme.card, ...cardShadow }]}>
+          <Text style={[styles.sectionTitle, { color: theme.text }]}>Delivery Address</Text>
+          <Text style={{ color: theme.text }}>{order.delivery_address}</Text>
+        </View>
+      ) : null}
+
       <View style={[styles.card, { backgroundColor: theme.card, ...cardShadow }]}>
         <Text style={[styles.sectionTitle, { color: theme.text }]}>Order Items</Text>
         <OrderItemList items={order.order_items} />

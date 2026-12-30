@@ -54,7 +54,7 @@ export default function CheckoutScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors: theme } = useAppTheme();
-  const { address } = useLocation();
+  const { address, coords } = useLocation();
   const { user } = useAuth();
   const { items, clearCart } = useCart();
 
@@ -98,6 +98,14 @@ export default function CheckoutScreen() {
 
   const handlePayment = async () => {
     if (!user?.id) return;
+    if (!coords) {
+      Alert.alert("Delivery address", "Choose where to deliver your order.", [
+        { text: "Cancel", style: "cancel" },
+        { text: "Choose", onPress: () => router.push('/(modals)/location-picker') },
+      ]);
+      return;
+    }
+
     try {
       setPaymentLoading(true);
 
@@ -107,6 +115,7 @@ export default function CheckoutScreen() {
         items: items,
         price: total,
         deliveryType,
+        deliveryAddress: { text: address, ...coords },
       });
 
       const orderTotal = Number(order.total_price);
@@ -225,8 +234,8 @@ export default function CheckoutScreen() {
       <View style={[styles.card, { backgroundColor: theme.card, borderColor: theme.border }]}>
         <Row
           icon="location-outline"
-          label={address === "Your Address..." ? "Delivery Address" : "Selected Address"}
-          subtitle={address === "Your Address..." ? "Tap to select delivery address" : address}
+          label={coords ? "Selected Address" : "Delivery Address"}
+          subtitle={coords ? address : "Tap to select delivery address"}
           color={theme.text}
           onPress={() => router.push('/(modals)/location-picker')}
         />

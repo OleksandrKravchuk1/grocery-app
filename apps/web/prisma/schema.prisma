@@ -62,6 +62,9 @@ model Order {
   userId     String?     @map("user_id") @db.Uuid
   totalPrice Decimal?    @db.Decimal(10, 2) @map("total_price")
   status     String?
+  deliveryAddress String?  @map("delivery_address") @db.VarChar
+  deliveryLat     Decimal? @map("delivery_lat") @db.Decimal
+  deliveryLng     Decimal? @map("delivery_lng") @db.Decimal
   orderItems OrderItem[]
 
   @@map("orders")

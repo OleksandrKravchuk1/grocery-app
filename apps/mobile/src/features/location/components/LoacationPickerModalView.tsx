@@ -1,17 +1,15 @@
 import { Button, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker } from "react-native-maps";
 
-import { ErrorView } from "@/src/components/ui/view/ErrorView";
 import { LoadingView } from "@/src/components/ui/view/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useCurrentLocation } from "@/src/features/location/hooks/useCurrentLocation";
 
 export function LocationPickerModalView() {
   const { colors: theme } = useAppTheme();
-  const { region, picked, loading, error, addressLabel, onMapPress, onConfirm } = useCurrentLocation();
+  const { region, picked, loading, addressLabel, canConfirm, onMapPress, onConfirm } = useCurrentLocation();
 
   if (loading) return <LoadingView accessibilityLabel="Loading location picker" />;
-  if (error) return <ErrorView message={error} />;
 
   return (
     <View style={styles.container} accessibilityViewIsModal>
@@ -29,7 +27,7 @@ export function LocationPickerModalView() {
         <Text style={{ color: theme.text }} numberOfLines={2} accessibilityRole="text">
           {addressLabel}
         </Text>
-        <Button title="Use this location" onPress={onConfirm} accessibilityLabel="Use this location" />
+        <Button title="Use this location" onPress={onConfirm} disabled={!canConfirm} accessibilityLabel="Use this location" />
       </View>
     </View>
   )

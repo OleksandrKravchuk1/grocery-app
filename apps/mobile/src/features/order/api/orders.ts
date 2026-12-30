@@ -7,12 +7,14 @@ type OrderProps = {
   items: CartItem[];
   price: number;
   deliveryType?: 'priority' | 'standard';
+  deliveryAddress: { text: string; latitude: number; longitude: number };
 };
 
-export async function createOrder({ items, price, deliveryType }: OrderProps) {
+export async function createOrder({ items, price, deliveryType, deliveryAddress }: OrderProps) {
   const payload = {
     totalPrice: price,
     deliveryType,
+    deliveryAddress,
     items: items.map((item) => ({
       productId: item.product.id,
       quantity: item.quantity,
@@ -28,6 +30,9 @@ export async function createOrder({ items, price, deliveryType }: OrderProps) {
     throw error;
   }
 }
+
+// The API sends decimals as strings.
+const toCoord = (value?: string | null) => (value ? Number(value) : null);
 
 const mapOrderItems = (orderItems: any[]) => {
   if (!orderItems) return [];
@@ -50,18 +55,17 @@ export async function getOrdersByUserId() {
   return data.map((order: any) => ({
     ...order,
     total_price: parseFloat(order.total_price || 0),
+    delivery_lat: toCoord(order.delivery_lat),
+    delivery_lng: toCoord(order.delivery_lng),
     order_items: mapOrderItems(order.order_items),
   }));
 }
 
 export async function getOrderById(orderId: string) {
-  const { data } = await api.get('/orders');
-  const order = data.find((o: any) => o.id === Number(orderId));
+  const orders = await getOrdersByUserId();
+  const order = orders.find((o: any) => o.id === Number(orderId));
 
   if (!order) throw new Error("Order not found");
-
-  order.total_price = parseFloat(order.total_price || 0);
-  order.order_items = mapOrderItems(order.order_items);
 
   return order;
 }

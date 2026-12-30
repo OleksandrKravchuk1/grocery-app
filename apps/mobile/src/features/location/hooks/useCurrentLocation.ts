@@ -19,19 +19,16 @@ export function useCurrentLocation() {
   const [region, setRegion] = useState<Region>(DEFAULT_REGION);
   const [picked, setPicked] = useState<Coords | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
-  const { data: addressLabel = "Selected location" } = useReverseGeocode(picked);
+  const { data: address = "Selected location", isFetching } = useReverseGeocode(picked);
 
   useEffect(() => {
     let cancelled = false;
     const init = async () => {
       try {
         const { status } = await Location.requestForegroundPermissionsAsync();
-        if (status !== "granted") {
-          if (!cancelled) setError("Location permission denied");
-          return;
-        }
+        if (status !== "granted") return;
+
         const pos = await Location.getCurrentPositionAsync({});
         const coords = {
           latitude: pos.coords.latitude,
@@ -42,7 +39,7 @@ export function useCurrentLocation() {
         setPicked(coords);
         setRegion((prev) => ({ ...prev, ...coords }));
       } catch {
-        if (!cancelled) setError("Unable to determine current location");
+        // The current position is only a suggestion: the address can be chosen on the map.
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -57,8 +54,8 @@ export function useCurrentLocation() {
   };
 
   const onConfirm = () => {
-    if (!picked) return;
-    setLocation(picked, addressLabel);
+    if (!picked || isFetching) return;
+    setLocation(picked, address);
     router.back();
   };
 
@@ -66,8 +63,12 @@ export function useCurrentLocation() {
     region,
     picked,
     loading,
-    error,
-    addressLabel,
+    addressLabel: !picked
+      ? "Tap the map to choose an address"
+      : isFetching
+        ? "Finding the address..."
+        : address,
+    canConfirm: !!picked && !isFetching,
     onMapPress,
     onConfirm
   }
