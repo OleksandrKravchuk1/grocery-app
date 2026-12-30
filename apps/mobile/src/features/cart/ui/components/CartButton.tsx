@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
@@ -61,7 +62,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   badgeText: {
-    color: 'white',
+    color: palette.white,
     fontSize: 10,
     fontWeight: 'bold',
   },

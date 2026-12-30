@@ -19,8 +19,8 @@ const LocationContext = createContext<LocationContextValue | undefined>(undefine
 export function LocationProvider({ children }: { children: ReactNode }) {
   const [address, setAddress] = useState('Choose address');
   const [coords, setCoords] = useState<Coords | null>(null);
-  const isHydratedRef = useRef(false);
-  const latestUpdateRef = useRef(0);
+  // A location chosen while the saved one is loading wins.
+  const hasNewLocationRef = useRef(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -30,7 +30,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
         const raw = await AsyncStorage.getItem(LOCATION_STORAGE_KEY);
         if (!raw) return;
 
-        if (!isMounted || latestUpdateRef.current > 0) return;
+        if (!isMounted || hasNewLocationRef.current) return;
 
         const parsed = JSON.parse(raw) as { address: string; coords: Coords | null };
         if (parsed?.coords) {
@@ -39,10 +39,6 @@ export function LocationProvider({ children }: { children: ReactNode }) {
         }
       } catch (error) {
         console.error(error);
-      } finally {
-        if (isMounted) {
-          isHydratedRef.current = true;
-        }
       }
     };
 
@@ -58,15 +54,12 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       address,
       coords,
       setLocation: (nextCoords: Coords, nextAddress: string) => {
-        const updateId = Date.now();
-        latestUpdateRef.current = updateId;
+        hasNewLocationRef.current = true;
 
         setCoords(nextCoords);
         setAddress(nextAddress);
 
         const persist = async () => {
-          if (!isHydratedRef.current && latestUpdateRef.current !== updateId) return;
-
           try {
             await AsyncStorage.setItem(
               LOCATION_STORAGE_KEY,

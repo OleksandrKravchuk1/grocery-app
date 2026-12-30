@@ -1,4 +1,4 @@
-import { ProductBadge } from "@/types/product";
+import { ProductBadge } from "@/src/types/product";
 
 export function getMockBadges(productId?: number): ProductBadge[] {
   if (!productId) return [];

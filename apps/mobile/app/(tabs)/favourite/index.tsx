@@ -1,5 +1,5 @@
-import { FavoriteScreen } from "@/src/features/favorites/components/FavoriteScreen";
+import { FavoritesView } from "@/src/features/favorites/ui/views/FavoritesView";
 
 export default function Index() {
-  return <FavoriteScreen />
+  return <FavoritesView />
 }

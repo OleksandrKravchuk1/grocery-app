@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import { useSettings } from "@/src/features/settings/hooks/useSettings";
@@ -11,9 +12,9 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { THEME_OPTIONS } from "../constants/settings";
+import { THEME_OPTIONS } from "@/src/features/settings/constants/settings";
 
-export function SettingsScreen() {
+export function SettingsView() {
   const { colors: theme } = useAppTheme();
   const insets = useSafeAreaInsets();
   const { themeMode, setThemeMode, notificationsEnabled, toggleNotifications, appVersion, buildNumber } = useSettings();
@@ -137,7 +138,7 @@ export function SettingsScreen() {
 
 const cardShadow = Platform.select({
   ios: {
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.05,
     shadowRadius: 10,

@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getDeliveryStatus } from "../api/orders";
+import { getDeliveryStatus } from "@/src/features/order/api/orders";
 
 export function useDeliveryStatus(orderId: number | undefined) {
   return useQuery({

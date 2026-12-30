@@ -40,16 +40,7 @@ src/
   assets/         # images
 ```
 
-This is the target structure for all new code. Older files are still in other places:
-
-| Now | Belongs in |
-| --- | --- |
-| `components/ui/view/`, `components/ui/OfflineBanner.tsx` | `components/feedback/` |
-| `components/ui/row/InputRow.tsx` | `components/form/` |
-| `src/utilities/` | `src/lib/` |
-| `context/LocationContext.tsx` | `hooks/` of the `location` feature |
-
-Do not add new files to the old places. Move an old file only when the task asks for it, and update every import in the same change.
+Imports use the `@/src/...` alias.
 
 ### Inside a feature
 
@@ -71,11 +62,11 @@ features/<feature>/
   types/          # feature types: searchTypes.ts
 ```
 
-`features/search` follows this layout; use it as the example. Other features still have `components/` (now `ui/views/` and `ui/components/`), `utilities/` (now `utils/`) and `context/` (now `hooks/`). Put new files in the new folders; move the old ones only when the task asks for it.
+`features/search` follows this layout; use it as the example.
 
 - A file name says what the file is about and its role: `searchConstants.ts`, not `constants.ts`. Components are in PascalCase, everything else in camelCase.
 - Create a folder when its first file appears.
-- A route file in `app/` only reads its params and renders a view from `features/<feature>/ui/views`, like `app/(tabs)/search/index.tsx`. Some older routes (checkout, product) still hold the whole screen; do not copy them.
+- A route file in `app/` only reads its params and renders a view from `features/<feature>/ui/views`, like `app/(tabs)/search/index.tsx`.
 - Components get data from hooks and do not call `api` themselves.
 - Give each component one job. For example, a button that opens a sheet and the form inside that sheet are two files.
 - When a folder has more than about five files, split it by part of the screen: `ui/components/header/`, `menu/`, `form/`. A single file stays in the folder without a subfolder.
@@ -149,7 +140,7 @@ The headers are transparent, and on iOS the tab bar floats over the content. Eac
 
 ## Headers
 
-Wrap every `headerBlurEffect` value in `legacyHeaderBlur()` (`src/utilities/headerBlur.ts`). iOS 26 adds its own blur, and the two together hide the title.
+Wrap every `headerBlurEffect` value in `legacyHeaderBlur()` (`src/lib/headerBlur.ts`). iOS 26 adds its own blur, and the two together hide the title.
 
 ## Components
 

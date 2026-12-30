@@ -2,17 +2,17 @@ import { useRouter } from "expo-router";
 import React from "react";
 import { FlatList, StyleSheet, View } from "react-native";
 
-import { FavoriteSignInPlaceholder } from "@/features/favorites/components/FavoriteSignInPlaceholder";
-import { ErrorView } from "@/src/components/ui/view/ErrorView";
-import { LoadingView } from "@/src/components/ui/view/LoadingView";
+import { FavoriteSignInPlaceholder } from "@/src/features/favorites/ui/components/FavoriteSignInPlaceholder";
+import { ErrorView } from "@/src/components/feedback/ErrorView";
+import { LoadingView } from "@/src/components/feedback/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useInsets } from "@/src/hooks/useInsets";
-import { useAuth } from "@/src/features/auth/context/AuthContext";
-import { FavoriteEmptyComponent } from "@/src/features/favorites/components/FavoriteEmptyComponent";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
+import { FavoriteEmptyComponent } from "@/src/features/favorites/ui/components/FavoriteEmptyComponent";
 import { useFavoriteProducts } from "@/src/features/favorites/hooks/useFavoriteProducts";
-import { ProductCard } from "@/src/features/product/components/ProductCard";
+import { ProductCard } from "@/src/features/product/ui/components/ProductCard";
 
-export function FavoriteScreen() {
+export function FavoritesView() {
   const { colors: theme } = useAppTheme();
   const { tabBarInset } = useInsets();
   const router = useRouter();

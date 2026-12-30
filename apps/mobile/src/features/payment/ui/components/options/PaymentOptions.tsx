@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { FontAwesome6, Ionicons } from '@expo/vector-icons';
 import React from 'react';
@@ -32,7 +33,7 @@ export function PaymentOptions({ preferences, onChange }: PaymentOptionsProps) {
             value={preferences.useApplePay}
             onValueChange={(val) => onChange({ useApplePay: val })}
             trackColor={{ false: theme.border, true: theme.accent }}
-            thumbColor="#fff"
+            thumbColor={palette.white}
           />
         </View>
 
@@ -51,7 +52,7 @@ export function PaymentOptions({ preferences, onChange }: PaymentOptionsProps) {
             value={preferences.useGooglePay}
             onValueChange={(val) => onChange({ useGooglePay: val })}
             trackColor={{ false: theme.border, true: theme.accent }}
-            thumbColor="#fff"
+            thumbColor={palette.white}
           />
         </View>
 
@@ -70,7 +71,7 @@ export function PaymentOptions({ preferences, onChange }: PaymentOptionsProps) {
             value={preferences.useCashOnDelivery}
             onValueChange={(val) => onChange({ useCashOnDelivery: val })}
             trackColor={{ false: theme.border, true: theme.accent }}
-            thumbColor="#fff"
+            thumbColor={palette.white}
           />
         </View>
       </View>
@@ -99,7 +100,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 16,
     overflow: 'hidden',
-    shadowColor: '#000',
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 5,

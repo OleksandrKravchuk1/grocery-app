@@ -1,5 +1,6 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { legacyHeaderBlur } from "@/src/utilities/headerBlur";
+import { legacyHeaderBlur } from "@/src/lib/headerBlur";
 import { router, Stack } from "expo-router";
 import { HeaderBackButton } from "expo-router/react-navigation";
 
@@ -9,7 +10,7 @@ const ModalLayout = () => {
   return (
     <Stack
       screenOptions={{
-        headerTintColor: isDark ? 'white' : 'black',
+        headerTintColor: isDark ? palette.white : palette.black,
         headerUserInterfaceStyle: isDark ? 'dark' : 'light',
         headerBlurEffect: legacyHeaderBlur(isDark ? 'systemThickMaterialDark' : 'light'),
       }}

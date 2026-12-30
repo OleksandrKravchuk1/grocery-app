@@ -1,5 +1,5 @@
-import { ErrorView } from "@/src/components/ui/view/ErrorView";
-import { LoadingView } from "@/src/components/ui/view/LoadingView";
+import { ErrorView } from "@/src/components/feedback/ErrorView";
+import { LoadingView } from "@/src/components/feedback/LoadingView";
 import { useProfile } from "@/src/features/profile/hooks/useProfile";
 import { ProfileEditForm } from "@/src/features/profile/ui/components/form/ProfileEditForm.ios";
 

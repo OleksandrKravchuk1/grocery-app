@@ -1,6 +1,7 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useInsets } from "@/src/hooks/useInsets";
-import { formatCardNumber, formatCvc, formatExpiry } from '@/src/utilities/formatCard';
+import { formatCardNumber, formatCvc, formatExpiry } from '@/src/lib/formatCard';
 import { useStore } from '@tanstack/react-form';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
@@ -138,7 +139,7 @@ export function AddCardForm({ onSaved, onCancel }: AddCardFormProps) {
                 value={field.state.value}
                 onValueChange={field.handleChange}
                 trackColor={{ false: theme.border, true: theme.accent }}
-                thumbColor="#fff"
+                thumbColor={palette.white}
               />
             </View>
           )}
@@ -161,7 +162,7 @@ export function AddCardForm({ onSaved, onCancel }: AddCardFormProps) {
           disabled={isSubmitting}
         >
           {isSubmitting ? (
-            <ActivityIndicator color="#fff" size="small" />
+            <ActivityIndicator color={palette.white} size="small" />
           ) : (
             <Text style={[styles.buttonText, styles.saveButtonText]}>Save Card</Text>
           )}
@@ -250,6 +251,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   saveButtonText: {
-    color: '#fff',
+    color: palette.white,
   },
 });

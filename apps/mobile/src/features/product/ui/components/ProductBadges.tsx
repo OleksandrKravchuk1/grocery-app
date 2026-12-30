@@ -1,5 +1,5 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { ProductBadge } from "@/types/product";
+import { ProductBadge } from "@/src/types/product";
 import { Feather } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -14,8 +14,8 @@ export function ProductBadges({ badges }: Props) {
 
   return (
     <View style={styles.detailsRow}>
-      {badges.map((badge, index) => (
-        <View key={index} style={[styles.detailBadge, { backgroundColor: theme.screen }]}>
+      {badges.map((badge) => (
+        <View key={badge.icon} style={[styles.detailBadge, { backgroundColor: theme.screen }]}>
           <Feather name={badge.icon} size={18} color={theme.text} />
           <Text style={[styles.detailText, { color: theme.text }]}>{badge.text}</Text>
         </View>

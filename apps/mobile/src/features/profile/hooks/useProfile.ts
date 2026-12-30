@@ -1,4 +1,4 @@
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
 import { fetchProfile, saveProfile } from "@/src/features/profile/services/profile";
 import type { GenderOption, ProfileFormValues } from "@/src/types/profile";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";

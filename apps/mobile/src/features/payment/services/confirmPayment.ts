@@ -1,4 +1,4 @@
-import { confirmOrderPayment } from "../api/stripe";
+import { confirmOrderPayment } from "@/src/features/payment/api/stripe";
 
 const RETRY_DELAYS_MS = [1000, 2000, 4000];
 

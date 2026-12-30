@@ -1,5 +1,5 @@
-import { SettingsScreen } from "@/src/features/settings/components/SettingsScreen";
+import { SettingsView } from "@/src/features/settings/ui/views/SettingsView";
 
 export default function SettingsRoute() {
-  return <SettingsScreen />;
+  return <SettingsView />;
 }

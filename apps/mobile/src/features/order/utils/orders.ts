@@ -1,15 +1,17 @@
+import { palette } from "@/src/constants/colors";
+
 export const getStatusColor = (status: string, theme: any) => {
   switch (status?.toLowerCase()) {
     case 'completed':
     case 'delivered':
       return theme.accent;
     case 'pending':
-      return '#FF9800';
+      return palette.orange;
     case 'processing':
-      return '#3B82F6';
+      return palette.blue;
     case 'shipped':
     case 'delivering':
-      return '#8B5CF6';
+      return palette.purple;
     case 'cancelled':
       return theme.danger;
     default:

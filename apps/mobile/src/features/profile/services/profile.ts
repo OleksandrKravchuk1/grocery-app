@@ -1,5 +1,5 @@
 import { getProfiles, upsertProfile } from "@/src/features/profile/api/profiles";
-import { normalizePhone } from "@/src/features/profile/utilities/phone";
+import { normalizePhone } from "@/src/features/profile/utils/phone";
 import type { ProfileFormValues } from "@/src/types/profile";
 import { isAxiosError } from "axios";
 

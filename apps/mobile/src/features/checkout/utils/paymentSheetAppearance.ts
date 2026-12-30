@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import type { ThemeColors } from "@/src/context/ThemeContext";
 import type { PaymentSheet } from "@stripe/stripe-react-native";
 
@@ -24,7 +25,7 @@ export function getPaymentSheetAppearance(theme: ThemeColors): PaymentSheet.Appe
       },
       colors: {
         background: theme.accent,
-        text: "#FFFFFF",
+        text: palette.white,
       },
     },
   };

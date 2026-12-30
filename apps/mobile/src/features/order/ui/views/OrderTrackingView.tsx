@@ -1,4 +1,4 @@
-import { LoadingView } from "@/src/components/ui/view/LoadingView";
+import { LoadingView } from "@/src/components/feedback/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { RESTAURANT_COORD } from "@/src/features/order/constants/order";
 import { useOrderTracking } from "@/src/features/order/hooks/useOrderTracking";

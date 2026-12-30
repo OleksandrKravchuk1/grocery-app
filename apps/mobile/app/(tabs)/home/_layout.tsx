@@ -1,5 +1,6 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { legacyHeaderBlur } from "@/src/utilities/headerBlur";
+import { legacyHeaderBlur } from "@/src/lib/headerBlur";
 import { Stack } from "expo-router";
 import { Platform } from "react-native";
 
@@ -11,7 +12,7 @@ export default function HomeLayout() {
       screenOptions={{
         headerTransparent: true,
         headerLargeTitleEnabled: true,
-        headerTintColor: isDark ? 'white' : 'black',
+        headerTintColor: isDark ? palette.white : palette.black,
         headerBlurEffect: legacyHeaderBlur(isDark ? 'systemChromeMaterial' : 'light'),
       }}
     >

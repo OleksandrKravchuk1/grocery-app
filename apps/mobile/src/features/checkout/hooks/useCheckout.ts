@@ -1,5 +1,5 @@
-import { useLocation } from "@/src/context/LocationContext";
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { useLocation } from "@/src/features/location/hooks/useLocation";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
 import { useCart } from "@/src/features/cart/hooks/useCart";
 import { getCartItemCount, getCartSubtotal } from "@/src/features/cart/utils/cartItems";
 import { useOrderPayment } from "@/src/features/checkout/hooks/useOrderPayment";

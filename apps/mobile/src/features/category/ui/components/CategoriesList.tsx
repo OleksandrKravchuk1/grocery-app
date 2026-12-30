@@ -1,5 +1,5 @@
-import { ErrorView } from "@/src/components/ui/view/ErrorView";
-import { LoadingView } from "@/src/components/ui/view/LoadingView";
+import { ErrorView } from "@/src/components/feedback/ErrorView";
+import { LoadingView } from "@/src/components/feedback/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useCategory } from "@/src/features/category/hooks/useCategory";
 import { CategoryButton } from "@/src/features/category/ui/components/CategoryButton";

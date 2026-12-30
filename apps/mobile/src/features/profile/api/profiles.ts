@@ -1,5 +1,5 @@
 
-import { api } from "@/api/client";
+import { api } from "@/src/api/client";
 
 export type UpsertProfilePayload = {
   firstName: string;

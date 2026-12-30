@@ -1,4 +1,4 @@
-import { LoadingView } from "@/src/components/ui/view/LoadingView";
+import { LoadingView } from "@/src/components/feedback/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useCurrentLocation } from "@/src/features/location/hooks/useCurrentLocation";
 import { AddressPanel } from "@/src/features/location/ui/components/AddressPanel";

@@ -1,7 +1,7 @@
-import { ErrorView } from "@/src/components/ui/view/ErrorView";
-import { LoadingView } from "@/src/components/ui/view/LoadingView";
+import { ErrorView } from "@/src/components/feedback/ErrorView";
+import { LoadingView } from "@/src/components/feedback/LoadingView";
 import { useFavoriteProducts } from "@/src/features/favorites/hooks/useFavoriteProducts";
-import { ProductCard } from "@/src/features/product/components/ProductCard";
+import { ProductCard } from "@/src/features/product/ui/components/ProductCard";
 import { useCategoryProducts } from "@/src/features/product/hooks/useCategoryProducts";
 import { CardListProps } from "@/src/types/product";
 import { FlatList } from "react-native";
@@ -16,7 +16,7 @@ export function ProductList({ category_id }: CardListProps) {
   return (
     <FlatList
       data={products.slice(0, 5)}
-      keyExtractor={(item, index) => `${item.id}-${item.title}-${index}`}
+      keyExtractor={(item) => String(item.id)}
       horizontal={true}
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={{ paddingHorizontal: 16 }}

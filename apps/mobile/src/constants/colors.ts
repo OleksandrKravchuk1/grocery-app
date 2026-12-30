@@ -23,6 +23,15 @@ export const palette = {
   danger: '#F04B3E',
   favouritePink: '#FF4D8D',
   selectedGenderDark: '#1F4D1D',
+  favouritePinkLight: '#FF6B9E',
+  star: '#F5B300',
+  offline: '#FF6B6B',
+  placeholder: '#EEEEEE',
+
+  // Order statuses
+  orange: '#FF9800',
+  blue: '#3B82F6',
+  purple: '#8B5CF6',
 } as const;
 
 /**

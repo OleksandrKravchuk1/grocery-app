@@ -1,4 +1,4 @@
-import { ThemeMode } from "@/context/ThemeContext";
+import { ThemeMode } from "@/src/context/ThemeContext";
 
 export const NOTIFICATIONS_KEY = "@notifications_enabled";
 

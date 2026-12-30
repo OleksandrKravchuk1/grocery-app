@@ -1,5 +1,5 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { legacyHeaderBlur } from "@/src/utilities/headerBlur";
+import { legacyHeaderBlur } from "@/src/lib/headerBlur";
 import { Stack } from "expo-router";
 
 export default function CartLayout() {

@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useNetworkStatus } from "@/src/hooks/useNetworkStatus";
 import { Ionicons } from "@expo/vector-icons";
@@ -48,7 +49,7 @@ export function OfflineBanner() {
         styles.container,
         {
           top: insets.top + (Platform.OS === "android" ? 0 : 0),
-          backgroundColor: "#FF6B6B",
+          backgroundColor: palette.offline,
         },
         animatedStyle,
       ]}
@@ -56,7 +57,7 @@ export function OfflineBanner() {
       accessibilityRole="alert"
       accessibilityLabel="No internet connection"
     >
-      <Ionicons name="cloud-offline-outline" size={18} color="white" />
+      <Ionicons name="cloud-offline-outline" size={18} color={palette.white} />
       <Text style={styles.text}>No Internet Connection</Text>
     </Animated.View>
   );
@@ -75,14 +76,14 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 16,
     borderRadius: 12,
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.15,
     shadowRadius: 8,
     elevation: 6,
   },
   text: {
-    color: "white",
+    color: palette.white,
     fontSize: 14,
     fontWeight: "600",
   },

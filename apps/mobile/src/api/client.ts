@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { supabase } from '../lib/supabase';
+import { supabase } from '@/src/lib/supabase';
 
 export const api = axios.create({
   baseURL: process.env.EXPO_PUBLIC_API_URL,

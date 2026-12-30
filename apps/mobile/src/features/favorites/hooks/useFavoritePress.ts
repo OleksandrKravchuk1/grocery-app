@@ -1,4 +1,4 @@
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
 import { Alert } from "react-native";
 
 /** Favourites are saved in the account, so a signed-out user is asked to sign in first. */

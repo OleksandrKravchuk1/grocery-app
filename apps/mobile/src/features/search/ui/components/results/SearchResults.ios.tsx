@@ -1,7 +1,7 @@
-import { ErrorView } from "@/src/components/ui/view/ErrorView";
+import { ErrorView } from "@/src/components/feedback/ErrorView";
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { ProductCard } from "@/src/features/product/components/ProductCard";
-import { ProductListFooter } from "@/src/features/product/components/ProductListFooter";
+import { ProductCard } from "@/src/features/product/ui/components/ProductCard";
+import { ProductListFooter } from "@/src/features/product/ui/components/ProductListFooter";
 import type { SearchScreenState } from "@/src/features/search/hooks/useSearchScreen";
 import { SearchMessage } from "@/src/features/search/ui/components/results/SearchMessage.ios";
 import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, Text } from "react-native";
