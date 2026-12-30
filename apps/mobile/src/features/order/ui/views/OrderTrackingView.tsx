@@ -1,3 +1,4 @@
+import { LoadingView } from "@/src/components/ui/view/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { RESTAURANT_COORD } from "@/src/features/order/constants/order";
 import { useOrderTracking } from "@/src/features/order/hooks/useOrderTracking";
@@ -16,6 +17,7 @@ const AnimatedMarker = Marker.Animated as unknown as ComponentType<
 export function OrderTrackingView({ id }: { id: string }) {
   const { colors: theme } = useAppTheme();
   const {
+    isLoading,
     status,
     isDelivered,
     isConfirmed,
@@ -28,11 +30,14 @@ export function OrderTrackingView({ id }: { id: string }) {
     confirmRating,
   } = useOrderTracking(Number(id));
 
+  // The map reads its region only once, so it needs the address first.
+  if (isLoading) return <LoadingView accessibilityLabel="Loading order" />;
+
   return (
     <View style={styles.container}>
       <MapView style={styles.map} initialRegion={initialRegion}>
         <Marker coordinate={RESTAURANT_COORD} title="Restaurant" pinColor="red" />
-        <Marker coordinate={userCoord} title="You" pinColor="blue" />
+        <Marker coordinate={userCoord} title="Delivery address" pinColor="blue" />
 
         <AnimatedMarker
           coordinate={courierCoord}

@@ -51,6 +51,12 @@ export function OrderDetailsView({ id }: { id: string }) {
           )}
         </Section>
 
+        {order.delivery_address ? (
+          <Section title="Delivery Address">
+            <Text>{order.delivery_address}</Text>
+          </Section>
+        ) : null}
+
         <Section title="Order Items">
           <OrderItemList items={order.order_items} />
           <LabeledContent label="Total">

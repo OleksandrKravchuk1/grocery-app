@@ -1,13 +1,14 @@
-import { useLocation } from "@/src/context/LocationContext";
 import { DEFAULT_USER_COORD, RESTAURANT_COORD } from "@/src/features/order/constants/order";
 import { useDeliveryStatus } from "@/src/features/order/hooks/useDeliveryStatus";
+import { useOrder } from "@/src/features/order/hooks/useOrder";
 import { fetchRoute, type LatLng } from "@/src/features/order/services/routing";
 import { useEffect, useState } from "react";
 import { AnimatedRegion } from "react-native-maps";
 
 export function useOrderTracking(orderId: number) {
-  const { coords } = useLocation();
-  const { latitude, longitude } = coords ?? DEFAULT_USER_COORD;
+  const { data: order, isLoading } = useOrder(String(orderId));
+  const latitude = order?.delivery_lat ?? DEFAULT_USER_COORD.latitude;
+  const longitude = order?.delivery_lng ?? DEFAULT_USER_COORD.longitude;
 
   const { data: delivery } = useDeliveryStatus(orderId);
   const status = delivery?.status ?? "pending";
@@ -22,6 +23,8 @@ export function useOrderTracking(orderId: number) {
   );
 
   useEffect(() => {
+    if (isLoading) return;
+
     let isCurrent = true;
     void fetchRoute(RESTAURANT_COORD, { latitude, longitude }).then((points) => {
       if (isCurrent) setRouteCoords(points);
@@ -29,7 +32,7 @@ export function useOrderTracking(orderId: number) {
     return () => {
       isCurrent = false;
     };
-  }, [latitude, longitude]);
+  }, [isLoading, latitude, longitude]);
 
   useEffect(() => {
     if (!location) return;
@@ -47,6 +50,7 @@ export function useOrderTracking(orderId: number) {
   }, [location, courierCoord]);
 
   return {
+    isLoading,
     status,
     isDelivered,
     isConfirmed,

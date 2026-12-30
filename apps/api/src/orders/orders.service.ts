@@ -8,7 +8,8 @@ import { calculateOrderTotal } from './order-pricing';
 export const AWAITING_PAYMENT = 'awaiting_payment';
 
 const RESTAURANT_COORD = { lat: 50.4501, lng: 30.5234 };
-const USER_COORD = { lat: 50.455, lng: 30.53 };
+// For orders without an address: old ones and those from the web.
+const DEFAULT_USER_COORD = { lat: 50.455, lng: 30.53 };
 
 @Injectable()
 export class OrdersService {
@@ -59,6 +60,9 @@ export class OrdersService {
         user_id: userId,
         total_price: totalPrice,
         status: AWAITING_PAYMENT,
+        delivery_address: data.deliveryAddress?.text,
+        delivery_lat: data.deliveryAddress?.latitude,
+        delivery_lng: data.deliveryAddress?.longitude,
         order_items: {
           create: items,
         },
@@ -74,12 +78,21 @@ export class OrdersService {
 
   /** Call only after Stripe has confirmed the payment. Safe to call twice. */
   async markPaid(orderId: number) {
-    const started = await this.prisma.$transaction(async (tx) => {
+    const userCoord = await this.prisma.$transaction(async (tx) => {
       const { count } = await tx.orders.updateMany({
         where: { id: orderId, status: AWAITING_PAYMENT },
         data: { status: 'pending' },
       });
-      if (count === 0) return false;
+      if (count === 0) return null;
+
+      const order = await tx.orders.findUniqueOrThrow({
+        where: { id: orderId },
+        select: { delivery_lat: true, delivery_lng: true },
+      });
+      const coord =
+        order.delivery_lat && order.delivery_lng
+          ? { lat: Number(order.delivery_lat), lng: Number(order.delivery_lng) }
+          : DEFAULT_USER_COORD;
 
       await tx.deliveries.create({
         data: {
@@ -87,20 +100,20 @@ export class OrdersService {
           status: 'pending',
           restaurant_lat: RESTAURANT_COORD.lat,
           restaurant_lng: RESTAURANT_COORD.lng,
-          user_lat: USER_COORD.lat,
-          user_lng: USER_COORD.lng,
+          user_lat: coord.lat,
+          user_lng: coord.lng,
           current_lat: RESTAURANT_COORD.lat,
           current_lng: RESTAURANT_COORD.lng,
         },
       });
-      return true;
+      return coord;
     });
 
-    if (started) {
+    if (userCoord) {
       void this.deliveriesService.startSimulation(
         orderId,
         RESTAURANT_COORD,
-        USER_COORD,
+        userCoord,
       );
     }
   }
