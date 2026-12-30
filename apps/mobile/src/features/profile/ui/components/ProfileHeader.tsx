@@ -1,10 +1,10 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
-import React from "react";
 import { Platform, StyleSheet, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { usePulseAnimation } from "@/src/hooks/animations/usePulseAnimation";
+import { getFullName, getInitials } from "@/src/features/profile/utils/profileName";
 
 type Props = {
   firstName: string;
@@ -12,19 +12,11 @@ type Props = {
   email: string;
 };
 
-function getInitials(firstName: string, lastName: string): string {
-  const first = firstName.trim().charAt(0).toUpperCase();
-  const last = lastName.trim().charAt(0).toUpperCase();
-  if (first && last) return `${first}${last}`;
-  if (first) return first;
-  return "";
-}
-
 export function ProfileHeader({ firstName, lastName, email }: Props) {
   const { colors: theme } = useAppTheme();
   const { ring1Style, ring2Style } = usePulseAnimation();
   const initials = getInitials(firstName, lastName);
-  const fullName = [firstName, lastName].filter(Boolean).join(" ").trim();
+  const fullName = getFullName(firstName, lastName);
 
   return (
     <View style={styles.container}>
