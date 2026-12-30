@@ -88,7 +88,7 @@ Build new iOS interface elements with SwiftUI components from `@expo/ui/swift-ui
 
 - Wrap SwiftUI components in `Host`. Style them with modifiers from `@expo/ui/swift-ui/modifiers`, not with `StyleSheet`.
 - `@expo/ui/swift-ui` works only on iOS. Put that version in `Component.ios.tsx` and the Android version in `Component.tsx`, with the same props. Keep data and logic in a shared hook.
-- A pair has the same base name and the same exported name, for example `ProfileHeader.tsx` and `ProfileHeader.ios.tsx`. TypeScript checks only the `.tsx` file, so a different export name in the `.ios` file is not reported; `pnpm exec expo export --platform ios` finds it only at build time, when the import fails.
+- A pair has the same base name and the same exported name, for example `ProfileHeader.tsx` and `ProfileHeader.ios.tsx`. TypeScript checks only the `.tsx` file, and the bundle builds even when the `.ios` file exports a different name; the screen then crashes on the phone with "Element type is invalid". Compare the two names yourself.
 - A component with no Android counterpart is `Component.ios.tsx` as well. Import it with the explicit `.ios` suffix, so that the import resolves on iOS only.
 - Keep both files of a pair in the same folder. Name the folder after the part of the screen they show, such as `header/`, `menu/` or `form/`.
 - Use `glassEffect` only with a fallback: it needs iOS 26.
