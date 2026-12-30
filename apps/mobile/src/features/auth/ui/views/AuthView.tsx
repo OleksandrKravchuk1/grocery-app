@@ -1,13 +1,13 @@
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { AnimatedLogo } from "@/components/ui/AnimatedLogo";
+import { AnimatedLogo } from "@/src/components/ui/AnimatedLogo";
 import { SubmitButton } from "@/src/components/ui/button/SubmitButton";
 import { InputRow } from "@/src/components/ui/row/InputRow";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useInsets } from "@/src/hooks/useInsets";
 import { useAuthForm } from "@/src/features/auth/hooks/useAuthForm";
 
-export default function Auth() {
+export function AuthView() {
   const { form, handleSignIn, handleSignUp, isSubmitting } = useAuthForm();
   const { colors: theme } = useAppTheme();
   const { tabBarInset } = useInsets();
@@ -30,9 +30,8 @@ export default function Auth() {
             Sign in to continue shopping
           </Text>
 
-          <form.Field
-            name="email"
-            children={(field) => (
+          <form.Field name="email">
+            {(field) => (
               <View>
                 <InputRow
                   iconName="email"
@@ -50,11 +49,10 @@ export default function Auth() {
                 )}
               </View>
             )}
-          />
+          </form.Field>
 
-          <form.Field
-            name="password"
-            children={(field) => (
+          <form.Field name="password">
+            {(field) => (
               <View style={styles.mt8}>
                 <InputRow
                   iconName="lock"
@@ -72,7 +70,7 @@ export default function Auth() {
                 )}
               </View>
             )}
-          />
+          </form.Field>
         </View>
 
         <View style={[styles.card, { backgroundColor: theme.card }]}>
@@ -99,58 +97,16 @@ export default function Auth() {
   );
 }
 
-const cardShadow = Platform.select({
-  ios: {
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
-  },
-  android: {
-    elevation: 3,
-  },
-  default: {},
-});
-
 const styles = StyleSheet.create({
-  backButton: {
-    position: "absolute",
-    left: 16,
-    zIndex: 10,
-    padding: 8,
-    borderRadius: 20,
-  },
   content: {
     paddingHorizontal: 16,
     paddingTop: 20,
-  },
-  logoWrap: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: 150,
-    marginBottom: 20,
-    height: 160,
-  },
-  pulseRing: {
-    position: "absolute",
-    width: 160,
-    height: 160,
-    borderRadius: 80,
-    borderWidth: 2,
-  },
-  logoCircle: {
-    width: 110,
-    height: 110,
-    borderRadius: 55,
-    borderWidth: 2,
-    alignItems: "center",
-    justifyContent: "center",
   },
   card: {
     borderRadius: 16,
     padding: 16,
     marginVertical: 10,
-    ...cardShadow,
+    elevation: 3,
   },
   sectionTitle: {
     fontSize: 22,
