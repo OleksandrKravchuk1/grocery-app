@@ -1,8 +1,9 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useCart } from "@/src/features/cart/hooks/useCart";
 import { useExpandAnimation } from "@/src/hooks/animations/useExpandAnimation";
 import { Product } from "@/src/types/product";
-import { Feather } from "@expo/vector-icons";
+import { SymbolView } from "expo-symbols";
 import { Pressable, StyleProp, StyleSheet, Text, ViewStyle } from "react-native";
 import Animated from "react-native-reanimated";
 
@@ -27,7 +28,7 @@ export function AddToCartButton({ product, style }: AddToCartButtonProps) {
   return (
     <Animated.View
       style={[styles.fabBase, {
-        backgroundColor: theme.screen,
+        backgroundColor: theme.accent,
       },
         fabAnimatedStyle,
         style,
@@ -41,7 +42,7 @@ export function AddToCartButton({ product, style }: AddToCartButtonProps) {
           accessibilityLabel={`Add ${product.title} to cart`}
           accessibilityHint='Adds this product to your cart'
         >
-          <Feather name="plus" size={26} color={theme.text} accessible={false} />
+          <SymbolView name={{ ios: "plus", android: "add" }} size={20} tintColor={palette.white} />
         </Pressable>
       </Animated.View>
 
@@ -49,27 +50,29 @@ export function AddToCartButton({ product, style }: AddToCartButtonProps) {
         style={[styles.fabControlsRow, controlsAnimatedStyle]}
       >
         <Pressable onPress={handleDec}
+          hitSlop={10}
           accessibilityRole='button'
           accessibilityLabel={quantity === 1 ? `Remove ${product.title} from cart` : `Decrease ${product.title} quantity`}
           accessibilityHint='Decreases quantity of this item in cart'
         >
           {quantity === 1
-            ? <Feather name="trash-2" size={18} color={theme.text} accessible={false} />
-            : <Feather name="minus" size={18} color={theme.text} accessible={false} />
+            ? <SymbolView name={{ ios: "trash", android: "delete" }} size={18} tintColor={palette.white} />
+            : <SymbolView name={{ ios: "minus", android: "remove" }} size={18} tintColor={palette.white} />
           }
         </Pressable>
-        <Text style={{ color: theme.text, fontWeight: "700" }}
+        <Text style={styles.quantity}
           accessibilityRole='text'
           accessibilityLabel={`Quantity: ${quantity}`}
         >
           {quantity}
         </Text>
         <Pressable onPress={handleInc}
+          hitSlop={10}
           accessibilityRole='button'
           accessibilityLabel={`Increase ${product.title} quantity`}
           accessibilityHint='Increases quantity of this item in cart'
         >
-          <Feather name="plus" size={18} color={theme.text} accessible={false} />
+          <SymbolView name={{ ios: "plus", android: "add" }} size={18} tintColor={palette.white} />
         </Pressable>
       </Animated.View>
     </Animated.View>
@@ -102,5 +105,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: 10,
+  },
+  quantity: {
+    color: palette.white,
+    fontWeight: "700",
   },
 });

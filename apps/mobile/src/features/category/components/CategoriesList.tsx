@@ -1,10 +1,10 @@
 import { ErrorView } from "@/src/components/ui/view/ErrorView";
 import { LoadingView } from "@/src/components/ui/view/LoadingView";
-import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useCategory } from "@/src/features/category/hooks/useCategory";
+import { CategoryButton } from "@/src/features/category/ui/components/CategoryButton";
 import { useRouter } from "expo-router";
-import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 
 export function CategoriesList() {
   const { categories, isLoading, error } = useCategory();
@@ -30,17 +30,14 @@ export function CategoriesList() {
       data={categories}
       keyExtractor={item => item.id.toString()}
       horizontal={true}
-      contentContainerStyle={{ paddingHorizontal: 16 }}
+      contentContainerStyle={styles.list}
       showsHorizontalScrollIndicator={false}
       renderItem={({ item }) => (
         <View style={styles.item}>
-          <Pressable
-            style={[styles.container, { backgroundColor: theme.imageContainer },]}
-            onPress={() => handleOnPress(item.id.toString(), item.name)}>
-            <Text style={styles.icon}>
-              {item.icon}
-            </Text>
-          </Pressable>
+          <CategoryButton
+            category={item}
+            onPress={() => handleOnPress(item.id.toString(), item.name)}
+          />
 
           <Text style={[styles.text, { color: theme.text }]}
             numberOfLines={1}>
@@ -53,21 +50,15 @@ export function CategoriesList() {
 };
 
 const styles = StyleSheet.create({
+  list: {
+    paddingHorizontal: 16,
+    // The list cuts off what is outside it, such as the shadow of a glass button.
+    paddingVertical: 8,
+  },
   item: {
     width: 88,
     alignItems: "center",
     marginRight: 12,
-  },
-  container: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: palette.grey100,
-  },
-  icon: {
-    fontSize: 26,
   },
   text: {
     marginTop: 8,

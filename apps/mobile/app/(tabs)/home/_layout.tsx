@@ -1,6 +1,7 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { legacyHeaderBlur } from "@/src/utilities/headerBlur";
 import { Stack } from "expo-router";
+import { Platform } from "react-native";
 
 export default function HomeLayout() {
   const { isDark } = useAppTheme();
@@ -36,7 +37,12 @@ export default function HomeLayout() {
       <Stack.Screen
         name="product/[id]/index"
         options={{
-          headerShown: false,
+          // Only the system back button over the photo. Android draws its own button on the screen.
+          headerShown: Platform.OS === 'ios',
+          headerTitle: '',
+          headerLargeTitleEnabled: false,
+          headerBackButtonDisplayMode: 'minimal',
+          headerBlurEffect: undefined,
           animation: 'slide_from_right',
         }}
       />

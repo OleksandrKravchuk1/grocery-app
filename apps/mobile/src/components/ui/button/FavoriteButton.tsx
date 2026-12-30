@@ -1,8 +1,7 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { useAuth } from "@/features/auth/context/AuthContext";
-
+import { useFavoritePress } from "@/src/features/favorites/hooks/useFavoritePress";
 import { FontAwesome } from "@expo/vector-icons";
-import { Alert, Pressable, StyleSheet } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
 
 type Props = {
   onAddToFavoritesPress?: () => void;
@@ -11,18 +10,7 @@ type Props = {
 
 export function FavoriteButton({ onAddToFavoritesPress, isFavorite }: Props) {
   const { colors: theme } = useAppTheme();
-  const { user } = useAuth();
-
-  const handlePress = () => {
-    if (!user) {
-      Alert.alert(
-        "Sign In Required",
-        "You must be signed in to add items to your favorites."
-      );
-      return;
-    }
-    onAddToFavoritesPress?.();
-  };
+  const handlePress = useFavoritePress(onAddToFavoritesPress);
 
   return (
     <Pressable

@@ -12,7 +12,7 @@ export function useExpandAnimation(isExpanded: boolean) {
   }, [isExpanded, progress]);
 
   const fabAnimatedStyle = useAnimatedStyle(() => ({
-    width: 38 + 78 * progress.value,
+    width: 38 + 54 * progress.value,
     paddingHorizontal: 10 * progress.value,
   }));
 

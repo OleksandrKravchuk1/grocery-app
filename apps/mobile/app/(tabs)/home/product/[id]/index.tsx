@@ -1,6 +1,6 @@
-import { Feather, FontAwesome } from "@expo/vector-icons";
+import { FontAwesome } from "@expo/vector-icons";
 import { useLocalSearchParams } from "expo-router";
-import { Dimensions, Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Dimensions, Image, Platform, StyleSheet, Text, View } from "react-native";
 import Animated, { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -11,11 +11,9 @@ import { getMockBadges } from "@/features/product/services/product";
 import { ErrorView } from "@/src/components/ui/view/ErrorView";
 import { LoadingView } from "@/src/components/ui/view/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { useCart } from "@/src/features/cart/hooks/useCart";
 import { ProductBadges } from "@/src/features/product/components/ProductBadges";
 import { useProduct } from "@/src/features/product/hooks/useProduct";
-import { ProductBadge } from "@/types/product";
-import { useMemo } from "react";
+import { ProductCartAction } from "@/src/features/product/ui/components/ProductCartAction";
 
 const { height } = Dimensions.get("window");
 
@@ -26,7 +24,6 @@ export default function ProductDetailScreen() {
 
   const { toggleFavorite, favoriteIds } = useFavoriteProducts();
   const { data: product, isLoading, error, refetch } = useProduct(Number(id));
-  const { getQuantity, addToCart, updateQuantity, removeFromCart } = useCart();
 
   const scrollY = useSharedValue(0);
 
@@ -72,15 +69,7 @@ export default function ProductDetailScreen() {
     return <ErrorView message="Failed to load product details." onRetry={refetch} />;
   }
 
-  const quantity = getQuantity(product);
-
-  const productBadges: ProductBadge[] = useMemo(() => {
-    return getMockBadges(product?.id);
-  }, [product?.id]);
-
-  const handleDec = () => quantity === 1 ? removeFromCart(product) : updateQuantity(product, quantity - 1);
-  const handleInc = () => updateQuantity(product, quantity + 1);
-  const handleAdd = () => addToCart(product);
+  const productBadges = getMockBadges(product.id);
 
   return (
     <View style={[styles.container, { backgroundColor: theme.cardContainer }]}>
@@ -133,43 +122,12 @@ export default function ProductDetailScreen() {
           <ProductBadges badges={productBadges} />
 
           <View style={[styles.actionContainer, { paddingBottom: insets.bottom || 24 }]}>
-            {quantity === 0 && (
-              <Pressable
-                style={[styles.primaryButton, { backgroundColor: theme.text }]}
-                onPress={handleAdd}
-                accessibilityRole="button"
-                accessibilityLabel="Add to Cart"
-              >
-                <Feather name="shopping-bag" size={20} color={theme.cardContainer} />
-                <Text style={[styles.primaryButtonText, { color: theme.cardContainer }]}>Add to Cart</Text>
-              </Pressable>
-            )}
-            {quantity > 0 && (
-              <View style={[styles.quantityContainer, { borderColor: theme.border }]}>
-                <Pressable
-                  style={styles.qtyBtn}
-                  onPress={handleDec}
-                  accessibilityRole="button"
-                  accessibilityLabel="Decrease quantity"
-                >
-                  <Feather name={quantity === 1 ? "trash-2" : "minus"} size={22} color={theme.text} />
-                </Pressable>
-                <Text style={[styles.qtyText, { color: theme.text }]}>{quantity}</Text>
-                <Pressable
-                  style={styles.qtyBtn}
-                  onPress={handleInc}
-                  accessibilityRole="button"
-                  accessibilityLabel="Increase quantity"
-                >
-                  <Feather name="plus" size={22} color={theme.text} />
-                </Pressable>
-              </View>
-            )}
+            <ProductCartAction product={product} />
           </View>
         </View>
       </Animated.ScrollView>
 
-      <BackButton />
+      {Platform.OS === "android" && <BackButton />}
     </View>
   );
 }
@@ -259,36 +217,5 @@ const styles = StyleSheet.create({
   actionContainer: {
     marginTop: 32,
     marginBottom: 8,
-  },
-  primaryButton: {
-    flexDirection: "row",
-    height: 56,
-    borderRadius: 16,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-  },
-  primaryButtonText: {
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  quantityContainer: {
-    flexDirection: "row",
-    height: 56,
-    borderRadius: 16,
-    alignItems: "center",
-    justifyContent: "space-between",
-    borderWidth: 1,
-    paddingHorizontal: 16,
-  },
-  qtyBtn: {
-    width: 44,
-    height: 44,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  qtyText: {
-    fontSize: 20,
-    fontWeight: "700",
   },
 });

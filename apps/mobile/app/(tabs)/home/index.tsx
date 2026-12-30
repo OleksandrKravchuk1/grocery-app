@@ -4,7 +4,6 @@ import { ErrorView } from "@/src/components/ui/view/ErrorView";
 import { LoadingView } from "@/src/components/ui/view/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useLocation } from "@/src/context/LocationContext";
-import { BannerList } from "@/src/features/banners/components/BannerList";
 import { CategoriesList } from "@/src/features/category/components/CategoriesList";
 import { CategorySection } from "@/src/features/category/components/CategorySection";
 import { useCategory } from "@/src/features/category/hooks/useCategory";
@@ -29,7 +28,7 @@ export default function HomeScreen() {
       contentContainerStyle={[styles.scrollContent, Platform.OS === 'android' && { paddingTop: androidHeaderOffset }]}
       showsVerticalScrollIndicator={false}
       accessibilityLabel='Home'
-      accessibilityHint='Browse through the available food categories and promotions'
+      accessibilityHint='Browse through the available food categories'
     >
 
       {/* HEADER */}
@@ -40,9 +39,6 @@ export default function HomeScreen() {
 
       {/* MAIN CONTENT*/}
       <View style={styles.content}>
-        <View style={styles.banner}>
-          <BannerList />
-        </View>
         <View
           style={styles.categories}
           accessibilityRole='list'
@@ -82,10 +78,6 @@ const styles = StyleSheet.create({
     alignItems: 'stretch',
     width: '100%',
     paddingTop: 8,
-  },
-  banner: {
-    marginTop: 8,
-    marginBottom: 12,
   },
   categories: {
     marginTop: 8,
