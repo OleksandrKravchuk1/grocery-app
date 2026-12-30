@@ -1,36 +1,26 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { Ionicons } from "@expo/vector-icons";
-import React, { useRef } from "react";
-import {
-  Animated,
-  Image,
-  Modal,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { COURIER, RATING_COLOR, RATING_LABELS } from "@/src/features/order/constants/order";
+import type { CourierRatingProps } from "@/src/features/order/types/trackingTypes";
+import { SymbolView } from "expo-symbols";
+import { useState } from "react";
+import { Animated, Image, Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-interface CourierRatingModalProps {
-  visible: boolean;
-  rating: number;
-  modalSlide: Animated.Value;
-  onRate: (star: number) => void;
-  onConfirm: () => void;
-}
-
-export function CourierRatingModal({
-  visible,
-  rating,
-  modalSlide,
-  onRate,
-  onConfirm,
-}: CourierRatingModalProps) {
+export function CourierRating({ visible, rating, onRate, onConfirm }: CourierRatingProps) {
   const { colors: theme } = useAppTheme();
   const insets = useSafeAreaInsets();
+  const [slide] = useState(() => new Animated.Value(300));
+  const [starScales] = useState(() => [1, 2, 3, 4, 5].map(() => new Animated.Value(1)));
 
-  const starScales = useRef([1, 2, 3, 4, 5].map(() => new Animated.Value(1))).current;
+  function slideIn() {
+    Animated.spring(slide, {
+      toValue: 0,
+      useNativeDriver: true,
+      tension: 65,
+      friction: 11,
+    }).start();
+  }
 
   function handleRate(star: number) {
     onRate(star);
@@ -48,10 +38,14 @@ export function CourierRatingModal({
     ]).start();
   }
 
-  const ratingLabels = ['', 'Terrible', 'Bad', 'Okay', 'Good', 'Excellent!'];
-
   return (
-    <Modal visible={visible} transparent animationType="fade">
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      onShow={slideIn}
+      onRequestClose={onConfirm}
+    >
       <View style={styles.overlay}>
         <Animated.View
           style={[
@@ -59,7 +53,7 @@ export function CourierRatingModal({
             {
               backgroundColor: theme.card,
               paddingBottom: insets.bottom + 32,
-              transform: [{ translateY: modalSlide }],
+              transform: [{ translateY: slide }],
             },
           ]}
         >
@@ -75,18 +69,18 @@ export function CourierRatingModal({
           {/* Courier card */}
           <View style={[styles.courierCard, { backgroundColor: theme.screen }]}>
             <Image
-              source={{ uri: 'https://i.pravatar.cc/200?img=33' }}
+              source={{ uri: COURIER.avatar }}
               style={styles.avatar}
             />
             <View style={styles.courierInfo}>
-              <Text style={[styles.courierName, { color: theme.text }]}>Nick Delivery</Text>
+              <Text style={[styles.courierName, { color: theme.text }]}>{COURIER.name}</Text>
               <View style={styles.vehicleRow}>
-                <Ionicons name="bicycle-outline" size={14} color={theme.muted} />
-                <Text style={[styles.vehicleText, { color: theme.muted }]}>Honda Dio • KA1234IK</Text>
+                <SymbolView name={{ ios: "bicycle", android: "two_wheeler" }} size={14} tintColor={theme.muted} />
+                <Text style={[styles.vehicleText, { color: theme.muted }]}>{COURIER.vehicle}</Text>
               </View>
             </View>
             <View style={[styles.checkBadge, { backgroundColor: theme.accent }]}>
-              <Ionicons name="checkmark" size={16} color="white" />
+              <SymbolView name={{ ios: "checkmark", android: "check" }} size={16} tintColor={palette.white} />
             </View>
           </View>
 
@@ -94,19 +88,29 @@ export function CourierRatingModal({
           <Text style={[styles.ratePrompt, { color: theme.text }]}>
             How was your delivery?
           </Text>
-          <Text style={[styles.rateLabel, { color: rating > 0 ? '#FFB800' : theme.muted }]}>
-            {rating > 0 ? ratingLabels[rating] : 'Tap a star to rate'}
+          <Text style={[styles.rateLabel, { color: rating > 0 ? RATING_COLOR : theme.muted }]}>
+            {rating > 0 ? RATING_LABELS[rating] : 'Tap a star to rate'}
           </Text>
 
           {/* Stars */}
           <View style={styles.starsRow}>
             {[1, 2, 3, 4, 5].map((star) => (
-              <Pressable key={star} onPress={() => handleRate(star)}>
+              <Pressable
+                key={star}
+                onPress={() => handleRate(star)}
+                accessibilityRole="button"
+                accessibilityLabel={`${star} of 5, ${RATING_LABELS[star]}`}
+                accessibilityState={{ selected: rating === star }}
+              >
                 <Animated.View style={{ transform: [{ scale: starScales[star - 1] }] }}>
-                  <Ionicons
-                    name={rating >= star ? 'star' : 'star-outline'}
+                  <SymbolView
+                    name={
+                      rating >= star
+                        ? { ios: "star.fill", android: "star" }
+                        : { ios: "star", android: "star_border" }
+                    }
                     size={40}
-                    color={rating >= star ? '#FFB800' : theme.muted + '60'}
+                    tintColor={rating >= star ? RATING_COLOR : theme.muted + '60'}
                   />
                 </Animated.View>
               </Pressable>
@@ -120,9 +124,10 @@ export function CourierRatingModal({
               { backgroundColor: theme.accent, opacity: pressed ? 0.85 : 1 },
             ]}
             onPress={onConfirm}
+            accessibilityRole="button"
           >
             <Text style={styles.buttonText}>
-              {rating > 0 ? `Submit ${ratingLabels[rating]} Rating` : 'Skip'}
+              {rating > 0 ? `Submit ${RATING_LABELS[rating]} Rating` : 'Skip'}
             </Text>
           </Pressable>
         </Animated.View>
