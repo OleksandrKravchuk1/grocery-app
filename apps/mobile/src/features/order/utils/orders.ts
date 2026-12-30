@@ -1,4 +1,4 @@
-﻿export const getStatusColor = (status: string, theme: any) => {
+export const getStatusColor = (status: string, theme: any) => {
   switch (status?.toLowerCase()) {
     case 'completed':
     case 'delivered':
@@ -55,4 +55,10 @@ export function formatStatus(status: string) {
 
 export function formatItemCount(count: number) {
   return `${count} ${count === 1 ? 'item' : 'items'}`;
+}
+
+const FINISHED_STATUSES = ['delivered', 'completed', 'cancelled'];
+
+export function isFinishedStatus(status: string) {
+  return FINISHED_STATUSES.includes(status.toLowerCase());
 }
