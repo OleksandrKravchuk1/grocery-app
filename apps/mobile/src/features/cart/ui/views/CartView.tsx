@@ -2,44 +2,16 @@ import { palette } from "@/src/constants/colors";
 import { usePressAnimation } from "@/hooks/animations/usePressAnimation";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useInsets } from "@/src/hooks/useInsets";
-import { useAuth } from "@/src/features/auth/context/AuthContext";
-import { CartItem } from "@/src/features/cart/components/CartItem";
-import { useCart } from "@/src/features/cart/context/CartContext";
-import { getCartSubtotal } from "@/src/features/cart/utilities/cart";
-import { useRouter } from "expo-router";
-import { Alert, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { useCartScreen } from "@/src/features/cart/hooks/useCartScreen";
+import { CartItemRow } from "@/src/features/cart/ui/components/CartItemRow";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 
-export function CartScreen() {
-  const router = useRouter();
+export function CartView() {
   const { top, tabBarInset } = useInsets();
   const { colors: theme } = useAppTheme();
-
-  const { user } = useAuth();
-  const { items, updateQuantity, removeFromCart } = useCart();
-  const canCheckout = items.length > 0;
-  const total = getCartSubtotal(items);
-
+  const { items, updateQuantity, removeFromCart, total, canCheckout, checkout } = useCartScreen();
   const { onPressIn, onPressOut, animatedStyle } = usePressAnimation({});
-
-  const handleCheckout = () => {
-    if (!canCheckout) return;
-    if (!user?.id) {
-      Alert.alert(
-        "Sign In Required",
-        "You need to sign in before proceeding to checkout.",
-        [
-          { text: "Cancel", style: "cancel" },
-          {
-            text: "Sign In",
-            onPress: () => router.push("/profile" as any),
-          },
-        ],
-      );
-      return;
-    }
-    router.push('/home/checkout');
-  };
 
   return (
     <View style={[styles.container, { backgroundColor: theme.screen, paddingBottom: tabBarInset }]}>
@@ -52,13 +24,9 @@ export function CartScreen() {
         accessibilityLabel="Cart items"
         accessibilityHint="Browse the products in your cart"
         renderItem={({ item }) => (
-          <CartItem
-            title={item.product.title}
-            price={parseFloat((item.product.price * item.quantity).toFixed(2))}
-            quantity={item.quantity}
-            image={item.product.image}
-            onIncrease={() => updateQuantity(item.product, item.quantity + 1)}
-            onDecrease={() => updateQuantity(item.product, item.quantity - 1)}
+          <CartItemRow
+            item={item}
+            onQuantityChange={(quantity) => updateQuantity(item.product, quantity)}
             onRemove={() => removeFromCart(item.product)}
           />
         )}
@@ -81,7 +49,7 @@ export function CartScreen() {
       <Animated.View style={[animatedStyle]}>
         <Pressable
           style={[styles.button, !canCheckout && styles.buttonDisabled, { backgroundColor: theme.accent }]}
-          onPress={handleCheckout}
+          onPress={checkout}
           onPressIn={onPressIn}
           onPressOut={onPressOut}
           disabled={!canCheckout}

@@ -4,7 +4,7 @@ import { LocationProvider } from "@/src/context/LocationContext";
 import { SearchFiltersProvider } from "@/src/features/search/hooks/useSearchFilters";
 import { ThemeProvider } from "@/src/context/ThemeContext";
 import { AuthProvider } from "@/src/features/auth/context/AuthContext";
-import { CartProvider } from "@/src/features/cart/context/CartContext";
+import { CartProvider } from "@/src/features/cart/hooks/useCart";
 import { StripeProvider } from "@stripe/stripe-react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";

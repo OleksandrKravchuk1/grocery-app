@@ -1,5 +1,5 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { useCart } from "@/src/features/cart/context/CartContext";
+import { useCart } from "@/src/features/cart/hooks/useCart";
 import { useExpandAnimation } from "@/src/hooks/animations/useExpandAnimation";
 import { Product } from "@/src/types/product";
 import { Feather } from "@expo/vector-icons";

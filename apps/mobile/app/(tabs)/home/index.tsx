@@ -1,4 +1,4 @@
-import { CartButton } from "@/features/cart/components/CartButton";
+import { CartButton } from "@/src/features/cart/ui/components/CartButton";
 import { AddressView } from "@/features/location/components/AddressView";
 import { ErrorView } from "@/src/components/ui/view/ErrorView";
 import { LoadingView } from "@/src/components/ui/view/LoadingView";
