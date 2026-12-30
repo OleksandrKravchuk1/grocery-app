@@ -6,8 +6,8 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import { CreditCardViewProps } from '../types/payment';
-import { formatCardNumberForFace, formatExpiryForFace, getCardTheme } from '../utilities/card';
+import { CreditCardViewProps } from '@/src/features/payment/types/paymentTypes';
+import { formatCardNumberForFace, formatExpiryForFace, getCardTheme } from '@/src/features/payment/utils/cardFace';
 
 export function CreditCardView({
   cardholderName,

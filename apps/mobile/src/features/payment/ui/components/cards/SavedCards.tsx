@@ -2,7 +2,6 @@ import { useAppTheme } from "@/src/context/ThemeContext";
 import { Ionicons } from '@expo/vector-icons';
 import React, { useRef, useState } from 'react';
 import {
-  Alert,
   FlatList,
   Pressable,
   StyleSheet,
@@ -10,23 +9,19 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { PaymentCard } from '../types/payment';
+import { SavedCardsProps } from '@/src/features/payment/types/paymentTypes';
 import { CreditCardView } from './CreditCardView';
 
-interface SavedCardsCarouselProps {
-  cards: PaymentCard[];
-  onDelete: (id: string) => void;
-  onSetDefault: (id: string) => void;
-}
-
-export function SavedCardsCarousel({
+export function SavedCards({
   cards,
   onDelete,
   onSetDefault,
-}: SavedCardsCarouselProps) {
+}: SavedCardsProps) {
   const { colors: theme } = useAppTheme();
   const { width: screenWidth } = useWindowDimensions();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [scrolledIndex, setActiveIndex] = useState(0);
+  // Deleting the last card leaves the index past the end.
+  const activeIndex = Math.max(0, Math.min(scrolledIndex, cards.length - 1));
   const flatListRef = useRef<FlatList>(null);
 
   const handleScroll = (event: any) => {
@@ -38,26 +33,6 @@ export function SavedCardsCarousel({
     if (index >= 0 && index < cards.length && index !== activeIndex) {
       setActiveIndex(index);
     }
-  };
-
-  const confirmDelete = (card: PaymentCard) => {
-    Alert.alert(
-      'Remove Payment Method',
-      `Are you sure you want to delete the card ending in ${card.cardNumber.slice(-4)}?`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: () => {
-            onDelete(card.id);
-            if (activeIndex >= cards.length - 1 && activeIndex > 0) {
-              setActiveIndex(activeIndex - 1);
-            }
-          },
-        },
-      ]
-    );
   };
 
   if (cards.length === 0) {
@@ -72,7 +47,7 @@ export function SavedCardsCarousel({
     );
   }
 
-  const activeCard = cards[activeIndex] || cards[0];
+  const activeCard = cards[activeIndex];
 
   return (
     <View style={styles.container}>
@@ -157,7 +132,7 @@ export function SavedCardsCarousel({
 
             <Pressable
               style={[styles.actionBtn, styles.deleteBtn, { borderColor: theme.border }]}
-              onPress={() => confirmDelete(activeCard)}
+              onPress={() => onDelete(activeCard)}
             >
               <Ionicons name="trash-outline" size={18} color={theme.danger} />
               <Text style={[styles.actionBtnText, { color: theme.danger }]}>Delete</Text>

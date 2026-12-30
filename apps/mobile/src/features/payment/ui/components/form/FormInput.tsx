@@ -30,7 +30,7 @@ export function FormInput({
   // Determine values/handlers from either field or individual props
   const inputValue = field ? field.state.value : value;
   const errorText = field
-    ? (field.state.meta.isTouched && field.state.meta.errors.length > 0 ? String(field.state.meta.errors[0]) : undefined)
+    ? (field.state.meta.isTouched && field.state.meta.errors.length > 0 ? field.state.meta.errors[0]?.message : undefined)
     : error;
 
   const handleTextChange = (val: string) => {

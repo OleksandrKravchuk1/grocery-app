@@ -10,22 +10,27 @@ export type CardProps = {
   now: Date;
 };
 
+// These run as worklets in native iOS fields and as plain functions elsewhere.
 export function onlyDigits(value: string) {
+  'worklet';
   return value.replace(/\D/g, '');
 }
 
 export function formatCardNumber(value: string) {
+  'worklet';
   const digits = onlyDigits(value).slice(0, 16);
   return digits.replace(/(.{4})/g, "$1 ").trim();
 }
 
 export function formatExpiry(value: string) {
+  'worklet';
   const digits = onlyDigits(value).slice(0, 4);
   if (digits.length <= 2) return digits;
   return `${digits.slice(0, 2)}/${digits.slice(2)}`;
 }
 
 export function formatCvc(value: string) {
+  'worklet';
   return onlyDigits(value).slice(0, 4);
 }
 
