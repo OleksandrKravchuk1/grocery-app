@@ -2,29 +2,21 @@ import { SearchBar } from "@/src/features/search/ui/components/SearchBar";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useSearchFilters } from "@/src/features/search/hooks/useSearchFilters";
 import { useInsets } from "@/hooks/useInsets";
-import { useFavoriteProducts } from "@/src/features/favorites/hooks/useFavoriteProducts";
 import { ProductCard } from "@/src/features/product/components/ProductCard";
 import { ProductListFooter } from "@/src/features/product/components/ProductListFooter";
-import { SearchFiltersButton } from "@/src/features/search/ui/components/SearchFiltersButton";
-import { useProductSearch } from "@/src/features/search/hooks/useProductSearch";
-import { useState } from "react";
+import { SearchFiltersButton } from "@/src/features/search/ui/components/filters/SearchFiltersButton";
+import { useSearchScreen } from "@/src/features/search/hooks/useSearchScreen";
 import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
 
 export function SearchView() {
   const { colors: theme } = useAppTheme();
   const { topInset, tabBarInset } = useInsets();
-  const { favoriteIds, toggleFavorite } = useFavoriteProducts();
-  const { filters } = useSearchFilters();
-
-  const [query, setQuery] = useState("");
-  const [refreshing, setRefreshing] = useState(false);
-
-  const { categoryId, pricePreset, sortBy } = filters;
-
-  const trimmedQuery = query.trim();
-
+  const { activeCount } = useSearchFilters();
   const {
-    products,
+    query,
+    setQuery,
+    trimmedQuery,
+    results,
     isLoading: loading,
     isError,
     error,
@@ -32,17 +24,11 @@ export function SearchView() {
     isLoadingMore,
     isLoadMoreError,
     loadMore,
-    refetch,
-  } = useProductSearch(trimmedQuery);
-  const results = trimmedQuery ? products : [];
-
-  const handleRefresh = async () => {
-    if (!trimmedQuery) return;
-
-    setRefreshing(true);
-    await refetch();
-    setRefreshing(false);
-  };
+    refreshing,
+    refresh,
+    favoriteIds,
+    toggleFavorite,
+  } = useSearchScreen();
 
   const renderEmpty = () => {
     if (loading) return null;
@@ -85,9 +71,6 @@ export function SearchView() {
     );
   };
 
-  const activeFiltersCount = [categoryId != null, pricePreset !== "all", sortBy !== "relevance"]
-    .filter(Boolean).length;
-
   return (
     <View style={[styles.container, { backgroundColor: theme.screen }]}>
       <SearchBar
@@ -101,7 +84,7 @@ export function SearchView() {
         <SearchFiltersButton />
 
         <Text style={[styles.filtersInfo, { color: theme.muted }]}>
-          {activeFiltersCount > 0 ? `${activeFiltersCount} active filter(s)` : "No active filters"}
+          {activeCount > 0 ? `${activeCount} active filter(s)` : "No active filters"}
         </Text>
       </View>
 
@@ -127,7 +110,7 @@ export function SearchView() {
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
-              onRefresh={handleRefresh}
+              onRefresh={refresh}
               tintColor={theme.accent}
               colors={[theme.accent]}
             />
@@ -167,10 +150,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     gap: 12,
-  },
-  actionText: {
-    fontSize: 14,
-    fontWeight: "700",
   },
   filtersInfo: {
     flex: 1,

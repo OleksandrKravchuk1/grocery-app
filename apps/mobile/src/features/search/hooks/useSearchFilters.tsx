@@ -10,6 +10,7 @@ type SearchFilters = {
 
 type SearchFiltersContextValue = {
   filters: SearchFilters;
+  activeCount: number;
   setFilters: (next: SearchFilters) => void;
   resetFilters: () => void;
 };
@@ -20,6 +21,14 @@ const DEFAULT_FILTERS: SearchFilters = {
   sortBy: "relevance",
 };
 
+function countActiveFilters({ categoryId, pricePreset, sortBy }: SearchFilters) {
+  return [
+    categoryId !== DEFAULT_FILTERS.categoryId,
+    pricePreset !== DEFAULT_FILTERS.pricePreset,
+    sortBy !== DEFAULT_FILTERS.sortBy,
+  ].filter(Boolean).length;
+}
+
 const SearchFiltersContext = createContext<SearchFiltersContextValue | undefined>(undefined);
 
 export function SearchFiltersProvider({ children }: { children: ReactNode }) {
@@ -27,6 +36,7 @@ export function SearchFiltersProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<SearchFiltersContextValue>(() => ({
     filters,
+    activeCount: countActiveFilters(filters),
     setFilters: setFiltersState,
     resetFilters: () => setFiltersState(DEFAULT_FILTERS),
   }), [filters]);
