@@ -1,4 +1,4 @@
-import Auth from "@/features/auth/components/Auth";
+import { AuthView } from "@/src/features/auth/ui/views/AuthView";
 import { SignOutButton } from "@/src/components/ui/button/SignOutButton";
 import { ErrorView } from "@/src/components/ui/view/ErrorView";
 import { useAppTheme } from "@/src/context/ThemeContext";
@@ -15,7 +15,7 @@ export default function ProfileRoute() {
   const { colors: theme } = useAppTheme();
   const signOut = useSignOut();
 
-  if (!session) return <Auth />;
+  if (!session) return <AuthView />;
   if (isError) {
     return (
       <View style={{ flex: 1, padding: 16, backgroundColor: theme.screen }}>

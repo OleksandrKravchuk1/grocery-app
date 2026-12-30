@@ -1,9 +1,12 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
+import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { legacyHeaderBlur } from "@/src/utilities/headerBlur";
 import { Stack } from "expo-router";
 
 export default function ProfileLayout() {
   const { isDark } = useAppTheme();
+  const { session } = useAuth();
+
   return (
     <Stack
       screenOptions={{
@@ -17,6 +20,7 @@ export default function ProfileLayout() {
       <Stack.Screen
         name="index"
         options={{
+          headerShown: !!session,
           headerTitle: "Profile",
           headerLargeTitle: true,
         }}
