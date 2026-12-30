@@ -1,6 +1,6 @@
 import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
-import SearchFiltersForm from "@/src/features/search/ui/components/SearchFiltersForm";
+import SearchFiltersForm from "@/src/features/search/ui/components/filters/SearchFiltersForm";
 import { useSearchFiltersForm } from "@/src/features/search/hooks/useSearchFiltersForm";
 import { useInsets } from "@/src/hooks/useInsets";
 import { router } from "expo-router";

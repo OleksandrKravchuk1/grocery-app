@@ -15,15 +15,18 @@ type Props = {
   cardStyle?: StyleProp<ViewStyle>;
   onAddToFavoritesPress?: () => void;
   isFavorite?: boolean;
+  /** Called when the card opens its product. */
+  onOpen?: () => void;
 };
 
-export function ProductCard({ id, image, title, rating, price, cardStyle, onAddToFavoritesPress, isFavorite = false }: Props) {
+export function ProductCard({ id, image, title, rating, price, cardStyle, onAddToFavoritesPress, isFavorite = false, onOpen }: Props) {
   const { colors: theme } = useAppTheme();
   const router = useRouter();
 
   const product: Product = { id, image, title, rating, price };
 
   const handlePress = () => {
+    onOpen?.();
     router.push({
       pathname: '/(tabs)/home/product/[id]' as any,
       params: {
