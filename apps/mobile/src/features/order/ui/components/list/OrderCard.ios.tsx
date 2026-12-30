@@ -5,7 +5,7 @@ import {
   formatItemCount,
   formatStatus,
   getStatusColor,
-} from "@/src/features/order/utilities/orders";
+} from "@/src/features/order/utils/orders";
 import type { Order } from "@/src/types/order";
 import { Button, HStack, Image, Spacer, Text, VStack } from "@expo/ui/swift-ui";
 import { accessibilityHidden, font, foregroundStyle } from "@expo/ui/swift-ui/modifiers";

@@ -6,7 +6,7 @@ import React from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker, Polyline, type MapMarkerProps } from "react-native-maps";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { getStatusLabel } from "../utilities/orders";
+import { getStatusLabel } from "../utils/orders";
 
 // Animated.createAnimatedComponent loses the marker props under React Native's strict types.
 const AnimatedMarker = Marker.Animated as unknown as React.ComponentType<

@@ -6,7 +6,7 @@ import {
   formatItemCount,
   formatStatus,
   getStatusColor,
-} from "@/src/features/order/utilities/orders";
+} from "@/src/features/order/utils/orders";
 import { Order } from "@/src/types/order";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
