@@ -7,7 +7,7 @@ import { View } from "react-native";
 import { LoadingView } from "@/components/ui/view/LoadingView";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { useProfile } from "@/src/features/profile/hooks/useProfile";
-import { ProfileScreen } from "@/src/features/profile/components/ProfileScreen";
+import { ProfileView } from "@/features/profile/ui/views/ProfileView";
 
 export default function ProfileRoute() {
   const { session } = useAuth();
@@ -26,5 +26,5 @@ export default function ProfileRoute() {
   }
   if (isLoading) return <LoadingView />;
 
-  return <ProfileScreen />;
+  return <ProfileView />;
 }
