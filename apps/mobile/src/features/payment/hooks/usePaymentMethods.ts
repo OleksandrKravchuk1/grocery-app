@@ -1,8 +1,9 @@
 import { useAuth } from '@/features/auth/context/AuthContext';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
+import { Alert } from 'react-native';
 import * as paymentService from '../services/paymentService';
-import { PaymentCard, PaymentPreferences } from '../types/payment';
+import { PaymentCard, PaymentPreferences } from '../types/paymentTypes';
 
 export const paymentKeys = {
   all: ['payment'] as const,
@@ -52,6 +53,17 @@ export function usePaymentMethods() {
       console.error('Failed to delete card:', err);
     },
   });
+
+  const confirmRemoveCard = (card: PaymentCard) => {
+    Alert.alert(
+      'Remove Payment Method',
+      `Are you sure you want to delete the card ending in ${card.cardNumber.slice(-4)}?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Delete', style: 'destructive', onPress: () => removeCardMutation.mutate(card.id) },
+      ],
+    );
+  };
 
   // Mutation to set default card
   const makeDefaultMutation = useMutation({
@@ -119,7 +131,7 @@ export function usePaymentMethods() {
         ? 'An error occurred with payment settings.'
         : null,
     addCard: addCardMutation.mutateAsync,
-    removeCard: removeCardMutation.mutate,
+    confirmRemoveCard,
     makeDefault: makeDefaultMutation.mutate,
     updatePreferences: updatePreferencesMutation.mutate,
   };

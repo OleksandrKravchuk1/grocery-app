@@ -1,4 +1,14 @@
-import { CardBrand } from '../types/payment';
+import { CardBrand } from '../types/paymentTypes';
+
+const BRAND_LABELS: Record<CardBrand, string> = {
+  visa: 'Visa',
+  mastercard: 'Mastercard',
+  amex: 'American Express',
+  discover: 'Discover',
+  unknown: 'Card',
+};
+
+export const getBrandLabel = (brand: CardBrand) => BRAND_LABELS[brand];
 
 // Determine Gradient & Logo based on Brand
 export const getCardTheme = (brand: CardBrand) => {

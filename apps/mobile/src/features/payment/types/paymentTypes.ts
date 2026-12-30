@@ -26,12 +26,17 @@ export interface CreditCardViewProps {
 }
 
 export interface AddCardFormProps {
-  onSave: (card: {
-    cardholderName: string;
-    cardNumber: string;
-    expiryDate: string;
-    cvv: string;
-    isDefault: boolean;
-  }) => Promise<boolean>;
+  onSaved: () => void;
   onCancel: () => void;
+}
+
+export interface SavedCardsProps {
+  cards: PaymentCard[];
+  onDelete: (card: PaymentCard) => void;
+  onSetDefault: (id: string) => void;
+}
+
+export interface PaymentOptionsProps {
+  preferences: PaymentPreferences;
+  onChange: (prefs: Partial<PaymentPreferences>) => void;
 }

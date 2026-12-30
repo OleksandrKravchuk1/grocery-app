@@ -1,5 +1,5 @@
-import PaymentScreen from "@/features/payment/components/PaymentScreen";
+import { PaymentView } from "@/src/features/payment/ui/views/PaymentView";
 
-export default function Index() {
-  return <PaymentScreen />
+export default function PaymentRoute() {
+  return <PaymentView />;
 }

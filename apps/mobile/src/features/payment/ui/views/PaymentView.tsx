@@ -1,9 +1,9 @@
 import { LoadingView } from '@/components/ui/view/LoadingView';
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useInsets } from "@/src/hooks/useInsets";
-import { AddCardForm } from '@/src/features/payment/components/AddCardForm';
-import { PaymentOptions } from '@/src/features/payment/components/PaymentOptions';
-import { SavedCardsCarousel } from '@/src/features/payment/components/SavedCardsCarousel';
+import { AddCardForm } from '@/src/features/payment/ui/components/form/AddCardForm';
+import { PaymentOptions } from '@/src/features/payment/ui/components/options/PaymentOptions';
+import { SavedCards } from '@/src/features/payment/ui/components/cards/SavedCards';
 import { usePaymentMethods } from '@/src/features/payment/hooks/usePaymentMethods';
 import { usePressAnimation } from '@/src/hooks/animations/usePressAnimation';
 import { Ionicons } from '@expo/vector-icons';
@@ -17,7 +17,7 @@ import {
 } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-export default function PaymentScreen() {
+export function PaymentView() {
   const { colors: theme } = useAppTheme();
   const insets = useInsets();
   const [showAddCard, setShowAddCard] = useState(false);
@@ -27,8 +27,7 @@ export default function PaymentScreen() {
     preferences,
     isLoading,
     error,
-    addCard,
-    removeCard,
+    confirmRemoveCard,
     makeDefault,
     updatePreferences,
   } = usePaymentMethods();
@@ -50,15 +49,7 @@ export default function PaymentScreen() {
           exiting={FadeOut.duration(200)}
         >
           <AddCardForm
-            onSave={async (newCard) => {
-              try {
-                await addCard(newCard);
-                setShowAddCard(false);
-                return true;
-              } catch {
-                return false;
-              }
-            }}
+            onSaved={() => setShowAddCard(false)}
             onCancel={() => setShowAddCard(false)}
           />
         </Animated.View>
@@ -80,9 +71,9 @@ export default function PaymentScreen() {
             )}
 
             {/* Saved Cards Carousel */}
-            <SavedCardsCarousel
+            <SavedCards
               cards={cards}
-              onDelete={removeCard}
+              onDelete={confirmRemoveCard}
               onSetDefault={makeDefault}
             />
 

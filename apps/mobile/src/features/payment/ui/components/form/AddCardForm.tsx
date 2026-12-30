@@ -1,51 +1,23 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useInsets } from "@/src/hooks/useInsets";
 import { formatCardNumber, formatCvc, formatExpiry } from '@/src/utilities/formatCard';
-import { useForm, useStore } from '@tanstack/react-form';
-import React, { useState } from 'react';
+import { useStore } from '@tanstack/react-form';
+import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
-import { cardFormSchema, CardFormValues } from '../schemas/payment';
-import { detectCardBrand } from '../services/paymentService';
-import { AddCardFormProps } from '../types/payment';
-import { CreditCardView } from './CreditCardView';
-import { FormInput } from './FormInput';
+import { useCardForm } from '@/src/features/payment/hooks/useCardForm';
+import { detectCardBrand } from '@/src/features/payment/services/paymentService';
+import { AddCardFormProps } from '@/src/features/payment/types/paymentTypes';
+import { CreditCardView } from '@/src/features/payment/ui/components/cards/CreditCardView';
+import { FormInput } from '@/src/features/payment/ui/components/form/FormInput';
 
-export function AddCardForm({ onSave, onCancel }: AddCardFormProps) {
+export function AddCardForm({ onSaved, onCancel }: AddCardFormProps) {
   const { colors: theme } = useAppTheme();
   const { tabBarInset } = useInsets();
   const [focusedField, setFocusedField] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-
-  const form = useForm({
-    defaultValues: {
-      cardholderName: '',
-      cardNumber: '',
-      expiryDate: '',
-      cvv: '',
-      isDefault: false,
-    } as CardFormValues,
-    validators: {
-      onSubmit: cardFormSchema,
-    },
-    onSubmit: async ({ value }) => {
-      setSubmitError(null);
-      setIsSubmitting(true);
-      try {
-        const success = await onSave(value);
-        if (success) {
-          form.reset();
-        }
-      } catch {
-        setSubmitError('An unexpected error occurred. Please try again.');
-      } finally {
-        setIsSubmitting(false);
-      }
-    },
-  });
+  const { form, isSubmitting, submitError } = useCardForm(onSaved);
 
   // Dynamically watch form values to update the credit card visual preview in real-time
-  const formValues = useStore(form.store, (state: any) => state.values);
+  const formValues = useStore(form.store, (state) => state.values);
   const detectedBrand = detectCardBrand(formValues.cardNumber);
 
   return (

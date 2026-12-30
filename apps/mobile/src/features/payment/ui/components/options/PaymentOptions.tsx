@@ -2,12 +2,7 @@ import { useAppTheme } from "@/src/context/ThemeContext";
 import { FontAwesome6, Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, Switch, Text, View } from 'react-native';
-import { PaymentPreferences } from '../types/payment';
-
-interface PaymentOptionsProps {
-  preferences: PaymentPreferences;
-  onChange: (prefs: Partial<PaymentPreferences>) => void;
-}
+import { PaymentOptionsProps } from '@/src/features/payment/types/paymentTypes';
 
 export function PaymentOptions({ preferences, onChange }: PaymentOptionsProps) {
   const { colors: theme } = useAppTheme();
