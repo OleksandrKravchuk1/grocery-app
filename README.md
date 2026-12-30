@@ -44,7 +44,6 @@ Env files are never committed. Each app reads its own.
 - `EXPO_PUBLIC_API_URL`
 - `EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY`
 - `EXPO_PUBLIC_SUPPORT_EMAIL`: the address that the Support form writes to
-- `ROLE_KEY` (secret, only for `src/scripts/seed.ts`)
 
 **`apps/api/.env`**
 
