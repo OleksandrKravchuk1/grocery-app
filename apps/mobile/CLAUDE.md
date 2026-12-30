@@ -48,7 +48,6 @@ This is the target structure for all new code. Older files are still in other pl
 | `components/ui/row/InputRow.tsx` | `components/form/` |
 | `src/utilities/` | `src/lib/` |
 | `context/LocationContext.tsx` | `hooks/` of the `location` feature |
-| `constants/banners.ts` | `constants/` of the `banners` feature |
 
 Do not add new files to the old places. Move an old file only when the task asks for it, and update every import in the same change.
 
