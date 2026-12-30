@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonText: {
-    color: 'white',
+    color: palette.white,
     fontSize: 16,
     fontWeight: '700',
   },

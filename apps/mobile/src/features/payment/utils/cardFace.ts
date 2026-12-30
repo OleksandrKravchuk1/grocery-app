@@ -1,4 +1,4 @@
-import { CardBrand } from '../types/paymentTypes';
+import { CardBrand } from '@/src/features/payment/types/paymentTypes';
 
 const BRAND_LABELS: Record<CardBrand, string> = {
   visa: 'Visa',

@@ -2,7 +2,7 @@ import { useAppTheme } from "@/src/context/ThemeContext";
 import { useSettings } from "@/src/features/settings/hooks/useSettings";
 import { Form, Host, Label, LabeledContent, Picker, Section, Text, Toggle } from "@expo/ui/swift-ui";
 import { pickerStyle, tag } from "@expo/ui/swift-ui/modifiers";
-import { THEME_OPTIONS } from "../constants/settings";
+import { THEME_OPTIONS } from "@/src/features/settings/constants/settings";
 
 function Footer({ text }: { text: string }) {
   return (
@@ -12,7 +12,7 @@ function Footer({ text }: { text: string }) {
   );
 }
 
-export function SettingsScreen() {
+export function SettingsView() {
   const { colors: theme, isDark } = useAppTheme();
   const {
     themeMode,

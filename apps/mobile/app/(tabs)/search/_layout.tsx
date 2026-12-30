@@ -1,5 +1,6 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { legacyHeaderBlur } from "@/src/utilities/headerBlur";
+import { legacyHeaderBlur } from "@/src/lib/headerBlur";
 import {Stack} from "expo-router";
 
 export default function SearchLayout() {
@@ -10,7 +11,7 @@ export default function SearchLayout() {
                 headerShown: true,
                 headerLargeTitle: true,
                 headerTransparent: true,
-                headerTintColor: isDark ? 'white' : 'black',
+                headerTintColor: isDark ? palette.white : palette.black,
                 headerBlurEffect: legacyHeaderBlur(isDark ? 'systemChromeMaterial' : 'light'),
             }}
         >

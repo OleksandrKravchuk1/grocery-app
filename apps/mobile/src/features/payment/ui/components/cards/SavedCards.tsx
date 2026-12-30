@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { Ionicons } from '@expo/vector-icons';
 import React, { useRef, useState } from 'react';
@@ -10,7 +11,7 @@ import {
   View,
 } from 'react-native';
 import { SavedCardsProps } from '@/src/features/payment/types/paymentTypes';
-import { CreditCardView } from './CreditCardView';
+import { CreditCardView } from '@/src/features/payment/ui/components/cards/CreditCardView';
 
 export function SavedCards({
   cards,
@@ -83,9 +84,9 @@ export function SavedCards({
       {/* DOT INDICATORS */}
       {cards.length > 1 && (
         <View style={styles.dotsContainer}>
-          {cards.map((_, idx) => (
+          {cards.map((card, idx) => (
             <View
-              key={idx}
+              key={card.id}
               style={[
                 styles.dot,
                 {
@@ -164,7 +165,7 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   defaultBadgeText: {
-    color: '#fff',
+    color: palette.white,
     fontSize: 10,
     fontWeight: 'bold',
     letterSpacing: 0.5,
@@ -207,7 +208,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     gap: 14,
-    shadowColor: '#000',
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 5,

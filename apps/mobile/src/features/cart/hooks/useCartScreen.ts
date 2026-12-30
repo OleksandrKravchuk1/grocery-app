@@ -1,4 +1,4 @@
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
 import { useCart } from "@/src/features/cart/hooks/useCart";
 import { getCartSubtotal } from "@/src/features/cart/utils/cartItems";
 import { router } from "expo-router";

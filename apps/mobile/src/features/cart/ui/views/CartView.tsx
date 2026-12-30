@@ -1,5 +1,5 @@
 import { palette } from "@/src/constants/colors";
-import { usePressAnimation } from "@/hooks/animations/usePressAnimation";
+import { usePressAnimation } from "@/src/hooks/animations/usePressAnimation";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useInsets } from "@/src/hooks/useInsets";
 import { useCartScreen } from "@/src/features/cart/hooks/useCartScreen";

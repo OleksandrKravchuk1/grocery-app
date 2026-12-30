@@ -2,7 +2,7 @@ import { useAppTheme } from "@/src/context/ThemeContext";
 import { useCardForm } from "@/src/features/payment/hooks/useCardForm";
 import type { AddCardFormProps } from "@/src/features/payment/types/paymentTypes";
 import { CardTextRow } from "@/src/features/payment/ui/components/form/CardTextRow.ios";
-import { formatCardNumber, formatCvc, formatExpiry } from "@/src/utilities/formatCard";
+import { formatCardNumber, formatCvc, formatExpiry } from "@/src/lib/formatCard";
 import { Button, Form, Section, Text, Toggle } from "@expo/ui/swift-ui";
 import {
   autocorrectionDisabled,

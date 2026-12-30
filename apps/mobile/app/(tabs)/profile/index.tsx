@@ -1,13 +1,13 @@
 import { AuthView } from "@/src/features/auth/ui/views/AuthView";
 import { SignOutButton } from "@/src/components/ui/button/SignOutButton";
-import { ErrorView } from "@/src/components/ui/view/ErrorView";
+import { ErrorView } from "@/src/components/feedback/ErrorView";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useSignOut } from "@/src/features/auth/hooks/useSignOut";
 import { View } from "react-native";
-import { LoadingView } from "@/components/ui/view/LoadingView";
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { LoadingView } from "@/src/components/feedback/LoadingView";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
 import { useProfile } from "@/src/features/profile/hooks/useProfile";
-import { ProfileView } from "@/features/profile/ui/views/ProfileView";
+import { ProfileView } from "@/src/features/profile/ui/views/ProfileView";
 
 export default function ProfileRoute() {
   const { session } = useAuth();

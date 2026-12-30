@@ -1,4 +1,4 @@
-import { LoadingView } from "@/src/components/ui/view/LoadingView";
+import { LoadingView } from "@/src/components/feedback/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { usePaymentMethods } from "@/src/features/payment/hooks/usePaymentMethods";
 import { SavedCards } from "@/src/features/payment/ui/components/cards/SavedCards.ios";

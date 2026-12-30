@@ -1,4 +1,4 @@
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
 import { getFavorites, removeFavorite } from "@/src/features/favorites/api/favorites";
 import { getFavoriteIds, toggleFavorite } from "@/src/features/favorites/services/favorites";
 import { mapProduct } from "@/src/features/product/api/products";

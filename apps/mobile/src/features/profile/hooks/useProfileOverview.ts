@@ -1,4 +1,4 @@
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
 import { useSignOut } from "@/src/features/auth/hooks/useSignOut";
 import { useFavoriteProducts } from "@/src/features/favorites/hooks/useFavoriteProducts";
 import { useOrders } from "@/src/features/order/hooks/useOrders";

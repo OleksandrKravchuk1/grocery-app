@@ -1,5 +1,5 @@
-import { AddToCartButton } from "@/src/components/ui/button/AddToCartButton";
-import { FavoriteButton } from "@/src/components/ui/button/FavoriteButton";
+import { AddToCartButton } from "@/src/features/cart/ui/components/AddToCartButton";
+import { FavoriteButton } from "@/src/features/favorites/ui/components/FavoriteButton";
 import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { Product } from "@/src/types/product";

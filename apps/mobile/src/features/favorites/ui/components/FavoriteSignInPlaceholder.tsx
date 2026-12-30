@@ -1,4 +1,5 @@
 
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { usePressAnimation } from "@/src/hooks/animations/usePressAnimation";
 import { usePulseAnimation } from "@/src/hooks/animations/usePulseAnimation";
@@ -81,7 +82,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderWidth: 1,
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.08,
     shadowRadius: 16,
@@ -112,14 +113,14 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 3,
   },
   buttonText: {
-    color: "#ffffff",
+    color: palette.white,
     fontSize: 16,
     fontWeight: "700",
   },

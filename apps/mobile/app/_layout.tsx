@@ -1,9 +1,9 @@
 import { SplashScreenView } from "@/src/components/SplashScreenView";
-import { OfflineBanner } from "@/src/components/ui/OfflineBanner";
-import { LocationProvider } from "@/src/context/LocationContext";
+import { OfflineBanner } from "@/src/components/feedback/OfflineBanner";
+import { LocationProvider } from "@/src/features/location/hooks/useLocation";
 import { SearchFiltersProvider } from "@/src/features/search/hooks/useSearchFilters";
 import { ThemeProvider } from "@/src/context/ThemeContext";
-import { AuthProvider } from "@/src/features/auth/context/AuthContext";
+import { AuthProvider } from "@/src/features/auth/hooks/useAuth";
 import { CartProvider } from "@/src/features/cart/hooks/useCart";
 import { StripeProvider } from "@stripe/stripe-react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";

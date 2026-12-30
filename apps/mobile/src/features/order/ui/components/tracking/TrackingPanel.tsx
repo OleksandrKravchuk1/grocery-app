@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 24,
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOpacity: 0.1,
     shadowRadius: 10,
     elevation: 10,
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    backgroundColor: "#eee",
+    backgroundColor: palette.placeholder,
   },
   courierDetails: {
     flex: 1,

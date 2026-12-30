@@ -1,5 +1,5 @@
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
 import { useProfileForm } from "@/src/features/profile/hooks/useProfileForm";
 import { ProfileBirthdayRow } from "@/src/features/profile/ui/components/form/ProfileBirthdayRow.ios";
 import { TextRow } from "@/src/components/form/TextRow.ios";

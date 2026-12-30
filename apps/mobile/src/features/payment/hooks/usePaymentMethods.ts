@@ -1,9 +1,9 @@
-import { useAuth } from '@/features/auth/context/AuthContext';
+import { useAuth } from '@/src/features/auth/hooks/useAuth';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { Alert } from 'react-native';
-import * as paymentService from '../services/paymentService';
-import { PaymentCard, PaymentPreferences } from '../types/paymentTypes';
+import * as paymentService from '@/src/features/payment/services/paymentService';
+import { PaymentCard, PaymentPreferences } from '@/src/features/payment/types/paymentTypes';
 
 export const paymentKeys = {
   all: ['payment'] as const,

@@ -1,14 +1,15 @@
+import { palette } from "@/src/constants/colors";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SubmitButton } from "@/src/components/ui/button/SubmitButton";
-import { InputRow } from "@/src/components/ui/row/InputRow";
-import { ErrorView } from "@/src/components/ui/view/ErrorView";
-import { LoadingView } from "@/src/components/ui/view/LoadingView";
+import { InputRow } from "@/src/components/form/InputRow";
+import { ErrorView } from "@/src/components/feedback/ErrorView";
+import { LoadingView } from "@/src/components/feedback/LoadingView";
 
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
 import { useProfileForm } from "@/src/features/profile/hooks/useProfileForm";
 import { GenderOption } from "@/src/types/profile";
 
@@ -191,7 +192,7 @@ export function EditProfileView() {
 
 const cardShadow = Platform.select({
   ios: {
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.06,
     shadowRadius: 12,
@@ -235,7 +236,7 @@ const styles = StyleSheet.create({
   errorText: {
     fontSize: 12,
     fontWeight: "500",
-    color: "#F04B3E",
+    color: palette.danger,
     marginTop: 4,
     marginLeft: 4,
   },

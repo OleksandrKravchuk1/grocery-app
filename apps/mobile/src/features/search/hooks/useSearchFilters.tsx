@@ -1,5 +1,5 @@
 import { PricePreset } from "@/src/features/search/types/searchTypes";
-import { SearchSortBy } from "@/types/product";
+import { SearchSortBy } from "@/src/types/product";
 import { createContext, ReactNode, useContext, useMemo, useState } from "react";
 
 type SearchFilters = {

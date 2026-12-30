@@ -1,4 +1,4 @@
-import { LoadingView } from "@/src/components/ui/view/LoadingView";
+import { LoadingView } from "@/src/components/feedback/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { DELIVERY_OPTIONS } from "@/src/features/checkout/constants/checkoutConstants";
 import { useCheckout } from "@/src/features/checkout/hooks/useCheckout";

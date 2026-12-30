@@ -1,6 +1,6 @@
 import { api } from '@/src/api/client';
 import { CartItem } from "@/src/types/product";
-import { DeliveryStatusResponse } from '@/types/delivery';
+import { DeliveryStatusResponse } from '@/src/types/delivery';
 
 type OrderProps = {
   userId: string;

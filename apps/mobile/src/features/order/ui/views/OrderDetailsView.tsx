@@ -1,5 +1,6 @@
-import { ErrorView } from "@/src/components/ui/view/ErrorView";
-import { LoadingView } from "@/src/components/ui/view/LoadingView";
+import { palette } from "@/src/constants/colors";
+import { ErrorView } from "@/src/components/feedback/ErrorView";
+import { LoadingView } from "@/src/components/feedback/LoadingView";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useOrder } from "@/src/features/order/hooks/useOrder";
 import { useOrderStatus } from "@/src/features/order/hooks/useOrderStatus";
@@ -58,7 +59,7 @@ export function OrderDetailsView({ id }: { id: string }) {
             accessibilityRole="button"
             accessibilityLabel="Live Tracking"
           >
-            <SymbolView name={{ ios: "map", android: "map" }} size={20} tintColor="white" />
+            <SymbolView name={{ ios: "map", android: "map" }} size={20} tintColor={palette.white} />
             <Text style={styles.trackButtonText}>Live Tracking</Text>
           </Pressable>
         )}
@@ -87,7 +88,7 @@ export function OrderDetailsView({ id }: { id: string }) {
 
 const cardShadow = Platform.select({
   ios: {
-    shadowColor: '#000',
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.05,
     shadowRadius: 10,
@@ -151,7 +152,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   trackButtonText: {
-    color: 'white',
+    color: palette.white,
     fontSize: 16,
     fontWeight: '600',
   },

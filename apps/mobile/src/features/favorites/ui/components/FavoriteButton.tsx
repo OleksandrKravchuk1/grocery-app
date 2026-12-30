@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useFavoritePress } from "@/src/features/favorites/hooks/useFavoritePress";
 import { FontAwesome } from "@expo/vector-icons";
@@ -41,7 +42,7 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     alignItems: "center",
     justifyContent: "center",
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOpacity: 0.08,
     shadowRadius: 6,
     shadowOffset: {

@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
@@ -37,7 +38,7 @@ export function FavoriteEmptyComponent() {
       <View style={styles.iconWrapper}>
         <Animated.View style={[styles.pingRing, isDark ? styles.pingRingDark : styles.pingRingLight, pingAnimatedStyle]} />
         <View style={[styles.iconContainer, isDark ? styles.iconContainerDark : styles.iconContainerLight]}>
-          <Ionicons name="heart" size={44} color={isDark ? "#FF6B9E" : "#FF4D8D"} />
+          <Ionicons name="heart" size={44} color={isDark ? palette.favouritePinkLight : palette.favouritePink} />
         </View>
       </View>
       <Text style={[styles.emptyTitle, { color: theme.text }]}>No favorites yet</Text>
@@ -116,14 +117,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 12,
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 4,
     elevation: 1,
   },
   exploreButtonText: {
-    color: "#fff",
+    color: palette.white,
     fontSize: 15,
     fontWeight: "700",
   },

@@ -1,4 +1,4 @@
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { useAuth } from "@/src/features/auth/hooks/useAuth";
 import { fetchUserOrders } from "@/src/features/order/services/orders";
 import { useQuery } from "@tanstack/react-query";
 

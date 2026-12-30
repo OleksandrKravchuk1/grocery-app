@@ -2,7 +2,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { AnimatedLogo } from "@/src/components/ui/AnimatedLogo";
 import { SubmitButton } from "@/src/components/ui/button/SubmitButton";
-import { InputRow } from "@/src/components/ui/row/InputRow";
+import { InputRow } from "@/src/components/form/InputRow";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useInsets } from "@/src/hooks/useInsets";
 import { useAuthForm } from "@/src/features/auth/hooks/useAuthForm";

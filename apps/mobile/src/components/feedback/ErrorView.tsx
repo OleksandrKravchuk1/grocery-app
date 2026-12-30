@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useShakeAnimation } from "@/src/hooks/animations/useShakeAnimation";
 import { usePressAnimation } from "@/src/hooks/animations/usePressAnimation";
@@ -53,7 +54,7 @@ export function ErrorView({ message, onRetry, isOffline = false }: ErrorViewProp
             accessibilityRole="button"
             accessibilityLabel="Retry loading"
           >
-            <Ionicons name="refresh-outline" size={18} color="white" />
+            <Ionicons name="refresh-outline" size={18} color={palette.white} />
             <Text style={styles.retryText}>Try Again</Text>
           </Pressable>
         </Animated.View>
@@ -88,14 +89,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 28,
     paddingVertical: 14,
     borderRadius: 14,
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 3,
   },
   retryText: {
-    color: "white",
+    color: palette.white,
     fontSize: 16,
     fontWeight: "600",
   },

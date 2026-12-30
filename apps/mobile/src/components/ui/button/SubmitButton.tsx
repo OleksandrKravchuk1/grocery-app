@@ -1,5 +1,6 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { usePressAnimation } from "@/hooks/animations/usePressAnimation";
+import { usePressAnimation } from "@/src/hooks/animations/usePressAnimation";
 import { Pressable, StyleSheet, Text } from "react-native";
 import Animated from "react-native-reanimated";
 
@@ -43,7 +44,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   buttonText: {
-    color: "#fff",
+    color: palette.white,
     fontSize: 16,
     fontWeight: "700",
   },

@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { CardBrand, PaymentCard, PaymentPreferences } from '../types/paymentTypes';
+import { CardBrand, PaymentCard, PaymentPreferences } from '@/src/features/payment/types/paymentTypes';
 
 const CARDS_STORAGE_KEY_PREFIX = '@grocery_payment_cards_';
 const PREFS_STORAGE_KEY_PREFIX = '@grocery_payment_prefs_';

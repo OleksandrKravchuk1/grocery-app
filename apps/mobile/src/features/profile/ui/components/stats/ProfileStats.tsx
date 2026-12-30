@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import React, { ComponentProps } from "react";
@@ -55,7 +56,7 @@ export function ProfileStats({ ordersCount, favouritesCount, totalSpent }: Props
 
 const cardShadow = Platform.select({
   ios: {
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.06,
     shadowRadius: 8,

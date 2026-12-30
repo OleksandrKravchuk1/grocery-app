@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { Pressable, StyleSheet, Text } from "react-native";
 
@@ -21,7 +22,7 @@ export function Chip({ label, selected, onPress }: Props) {
       accessibilityHint='Double tap to toggle selection'
     >
       <Text style={[styles.chipText, {
-        color: selected ? "#fff" : theme.text
+        color: selected ? palette.white : theme.text
       }]}>
         {label}
       </Text>

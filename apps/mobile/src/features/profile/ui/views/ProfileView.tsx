@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { PROFILE_MENU } from "@/src/features/profile/constants/profileConstants";
 import { useProfileOverview } from "@/src/features/profile/hooks/useProfileOverview";
@@ -66,7 +67,7 @@ export function ProfileView() {
 
 const cardShadow = Platform.select({
   ios: {
-    shadowColor: "#000",
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.06,
     shadowRadius: 12,

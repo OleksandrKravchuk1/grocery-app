@@ -1,9 +1,9 @@
-import { useLocation } from "@/context/LocationContext";
+import { useLocation } from "@/src/features/location/hooks/useLocation";
 import * as Location from "expo-location";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import type { Region } from "react-native-maps";
-import { useReverseGeocode } from "./useReverseGeocode";
+import { useReverseGeocode } from "@/src/features/location/hooks/useReverseGeocode";
 
 type Coords = { latitude: number; longitude: number };
 

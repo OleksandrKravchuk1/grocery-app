@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import MaskedView from '@react-native-masked-view/masked-view';
 import React from 'react';
 import { StyleSheet, Text, View, type ViewProps } from 'react-native';
@@ -41,7 +42,7 @@ export const SplashScreenView = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'white',
+    backgroundColor: palette.white,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -55,7 +56,7 @@ const styles = StyleSheet.create({
   maskedText: {
     fontSize: 50,
     fontWeight: 'bold',
-    color: 'black',
+    color: palette.black,
   },
   gradient: {
     experimental_backgroundImage: 'linear-gradient(90deg, #a9d97c 0%, #68cf38 50%, #38b564 100%)',

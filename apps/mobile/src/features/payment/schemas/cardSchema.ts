@@ -1,7 +1,7 @@
 import {
   isValidExpiry,
   isValidLuhn,
-} from '@/src/utilities/formatCard';
+} from '@/src/lib/formatCard';
 import * as z from 'zod';
 
 export type CardFormValues = z.infer<typeof cardFormSchema>;

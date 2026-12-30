@@ -1,4 +1,5 @@
-import { LoadingView } from '@/components/ui/view/LoadingView';
+import { palette } from "@/src/constants/colors";
+import { LoadingView } from '@/src/components/feedback/LoadingView';
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useInsets } from "@/src/hooks/useInsets";
 import { AddCardForm } from '@/src/features/payment/ui/components/form/AddCardForm';
@@ -95,12 +96,12 @@ export function PaymentView() {
                 <Ionicons
                   name="add-outline"
                   size={20}
-                  color={cards.length === 0 ? '#fff' : theme.text}
+                  color={cards.length === 0 ? palette.white : theme.text}
                 />
                 <Text
                   style={[
                     styles.addCardBtnText,
-                    { color: cards.length === 0 ? '#fff' : theme.text }
+                    { color: cards.length === 0 ? palette.white : theme.text }
                   ]}
                 >
                   Add New Card
@@ -158,7 +159,7 @@ const styles = StyleSheet.create({
     minHeight: 52,
     borderRadius: 12,
     gap: 8,
-    shadowColor: '#000',
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 3,

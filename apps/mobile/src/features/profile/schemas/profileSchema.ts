@@ -1,4 +1,4 @@
-import { normalizePhone } from "@/src/features/profile/utilities/phone";
+import { normalizePhone } from "@/src/features/profile/utils/phone";
 import * as z from "zod";
 
 export const profileFormSchema = z.object({

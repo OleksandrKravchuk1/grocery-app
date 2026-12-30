@@ -1,3 +1,4 @@
+import { palette } from "@/src/constants/colors";
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -128,7 +129,7 @@ const styles = StyleSheet.create({
   cardContainer: {
     alignSelf: 'center',
     marginVertical: 16,
-    shadowColor: '#000',
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.3,
     shadowRadius: 15,
@@ -167,7 +168,7 @@ const styles = StyleSheet.create({
     height: 35,
     borderRadius: 6,
     backgroundColor: '#e5c158',
-    shadowColor: '#000',
+    shadowColor: palette.black,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.2,
     shadowRadius: 1,
@@ -180,7 +181,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   cardNumberText: {
-    color: '#fff',
+    color: palette.white,
     fontSize: 20,
     fontWeight: '600',
     letterSpacing: 2,
@@ -200,7 +201,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   valueText: {
-    color: '#fff',
+    color: palette.white,
     fontSize: 14,
     fontWeight: '700',
     letterSpacing: 1,
@@ -234,7 +235,7 @@ const styles = StyleSheet.create({
   cvvStrip: {
     flex: 1,
     height: 30,
-    backgroundColor: '#fff',
+    backgroundColor: palette.white,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 8,

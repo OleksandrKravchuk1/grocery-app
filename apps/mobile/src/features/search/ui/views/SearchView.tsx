@@ -1,9 +1,9 @@
 import { SearchBar } from "@/src/features/search/ui/components/SearchBar";
 import { useAppTheme } from "@/src/context/ThemeContext";
 import { useSearchFilters } from "@/src/features/search/hooks/useSearchFilters";
-import { useInsets } from "@/hooks/useInsets";
-import { ProductCard } from "@/src/features/product/components/ProductCard";
-import { ProductListFooter } from "@/src/features/product/components/ProductListFooter";
+import { useInsets } from "@/src/hooks/useInsets";
+import { ProductCard } from "@/src/features/product/ui/components/ProductCard";
+import { ProductListFooter } from "@/src/features/product/ui/components/ProductListFooter";
 import { SearchFiltersButton } from "@/src/features/search/ui/components/filters/SearchFiltersButton";
 import { useSearchScreen } from "@/src/features/search/hooks/useSearchScreen";
 import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";

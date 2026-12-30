@@ -175,7 +175,7 @@ export function CheckoutView() {
         accessibilityHint="Opens the payment screen to complete your order"
       >
         {isPaying ? (
-          <ActivityIndicator color="white" />
+          <ActivityIndicator color={palette.white} />
         ) : (
           <Text style={styles.placeOrderText}>Pay {formatPrice(totals.total)}</Text>
         )}

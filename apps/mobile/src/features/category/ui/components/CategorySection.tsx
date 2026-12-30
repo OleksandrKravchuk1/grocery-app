@@ -1,6 +1,6 @@
 import { palette } from "@/src/constants/colors";
 import { useAppTheme } from "@/src/context/ThemeContext";
-import { ProductList } from "@/src/features/product/components/ProductList";
+import { ProductList } from "@/src/features/product/ui/components/ProductList";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
