@@ -25,7 +25,6 @@ export default function RootLayout() {
     const prepareApp = async () => {
       try {
         await SplashScreen.hideAsync();
-        await new Promise(resolve => setTimeout(resolve, 3000));
       } finally {
         if (isMounted) {
           setIsReady(true);
